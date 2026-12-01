@@ -1,0 +1,765 @@
+table 'Test Results'
+	lineageTag: 30d723e3-93a2-55b1-87aa-ea689135fd0c
+
+	measure 'Uplift Men pp' =
+			CALCULATE(
+			    MAX('Test Results'[Difference]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H1"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 3720fd3f-279a-5708-a90a-98a94bfcd40e
+
+	measure 'CI Low Men pp' =
+			CALCULATE(
+			    MAX('Test Results'[CI Low]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H1"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 2a70c1f7-f305-5919-b40e-bb77fc742a97
+
+	measure 'CI High Men pp' =
+			CALCULATE(
+			    MAX('Test Results'[CI High]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H1"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: cfbde0b4-1db8-513b-8c48-8f25e1607233
+
+	measure 'Uplift Women pp' =
+			CALCULATE(
+			    MAX('Test Results'[Difference]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H2"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 733960fb-5f26-54e9-8875-03fa34b45971
+
+	measure 'CI Low Women pp' =
+			CALCULATE(
+			    MAX('Test Results'[CI Low]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H2"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 13f21ba9-674c-52d6-bbe3-3b5d619dd484
+
+	measure 'CI High Women pp' =
+			CALCULATE(
+			    MAX('Test Results'[CI High]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H2"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: a90be64a-0bd3-57f9-803d-7fb794f2f4da
+
+	measure 'Uplift Men vs Women pp' =
+			CALCULATE(
+			    MAX('Test Results'[Difference]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H3"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 68771e3b-61c1-5749-94a3-fa80f3fa6925
+
+	measure 'CI Low Men vs Women pp' =
+			CALCULATE(
+			    MAX('Test Results'[CI Low]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H3"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: f3966540-bc47-53e3-bfa9-b2441ca6e1af
+
+	measure 'CI High Men vs Women pp' =
+			CALCULATE(
+			    MAX('Test Results'[CI High]),
+			    REMOVEFILTERS('Test Results'),
+			    'Test Results'[Metric] = "Conversion",
+			    'Test Results'[Hypothesis] = "H3"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 12a402b4-a853-5f80-918e-cfe677f55df0
+
+	measure 'Conversion p Holm Max' = CALCULATE(MAX('Test Results'[p Holm]), REMOVEFILTERS('Test Results'), 'Test Results'[Metric] = "Conversion")
+		formatString: 0.00000
+		displayFolder: Narrative\Numbers
+		lineageTag: 43997f0f-f264-53d0-bf69-36f23634be6f
+
+	measure 'Break-even Men' =
+			CALCULATE(
+			    MAX('Business Sensitivity'[Break-even]),
+			    REMOVEFILTERS('Business Sensitivity'),
+			    REMOVEFILTERS(Campaign),
+			    'Business Sensitivity'[Group] = "Mens E-Mail"
+			)
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: d35b9d56-0e7f-5ee7-8f94-69ac72e565c7
+
+	/// Bootstrap 95% interval of the extra revenue per recipient
+	measure 'Break-even Low Men' =
+			CALCULATE(
+			    MAXX('Business Sensitivity', 'Business Sensitivity'[Net CI Low] / 1000 + 'Business Sensitivity'[Assumed Cost]),
+			    REMOVEFILTERS('Business Sensitivity'),
+			    REMOVEFILTERS(Campaign),
+			    'Business Sensitivity'[Group] = "Mens E-Mail"
+			)
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 21cfd0cc-dffe-5e73-adca-7771f4148b5c
+
+	measure 'Break-even High Men' =
+			CALCULATE(
+			    MAXX('Business Sensitivity', 'Business Sensitivity'[Net CI High] / 1000 + 'Business Sensitivity'[Assumed Cost]),
+			    REMOVEFILTERS('Business Sensitivity'),
+			    REMOVEFILTERS(Campaign),
+			    'Business Sensitivity'[Group] = "Mens E-Mail"
+			)
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: cd763694-7af8-540c-837b-4699a6c8684a
+
+	measure 'Conv Rate Men' = CALCULATE([Conversion Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail")
+		formatString: 0.000%
+		displayFolder: Narrative\Numbers
+		lineageTag: 9b5c51f6-723e-5f47-820e-73b250eb60bd
+
+	measure 'Break-even Women' =
+			CALCULATE(
+			    MAX('Business Sensitivity'[Break-even]),
+			    REMOVEFILTERS('Business Sensitivity'),
+			    REMOVEFILTERS(Campaign),
+			    'Business Sensitivity'[Group] = "Womens E-Mail"
+			)
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 2dd850fe-55f4-5e19-b0e7-33c0f735ea2d
+
+	/// Bootstrap 95% interval of the extra revenue per recipient
+	measure 'Break-even Low Women' =
+			CALCULATE(
+			    MAXX('Business Sensitivity', 'Business Sensitivity'[Net CI Low] / 1000 + 'Business Sensitivity'[Assumed Cost]),
+			    REMOVEFILTERS('Business Sensitivity'),
+			    REMOVEFILTERS(Campaign),
+			    'Business Sensitivity'[Group] = "Womens E-Mail"
+			)
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 3fa6f1b4-9170-516b-ad9c-50609fe5a210
+
+	measure 'Break-even High Women' =
+			CALCULATE(
+			    MAXX('Business Sensitivity', 'Business Sensitivity'[Net CI High] / 1000 + 'Business Sensitivity'[Assumed Cost]),
+			    REMOVEFILTERS('Business Sensitivity'),
+			    REMOVEFILTERS(Campaign),
+			    'Business Sensitivity'[Group] = "Womens E-Mail"
+			)
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: b98149a9-f606-5400-bc4e-6e44ca5a4ff1
+
+	measure 'Conv Rate Women' = CALCULATE([Conversion Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail")
+		formatString: 0.000%
+		displayFolder: Narrative\Numbers
+		lineageTag: 7b218513-949e-5ecc-b4a7-4b75cc8375d5
+
+	measure 'Chart Uplift pp' =
+			SWITCH(
+			    SELECTEDVALUE(Campaign[Group]),
+			    "Mens E-Mail", [Uplift Men pp],
+			    "Womens E-Mail", [Uplift Women pp],
+			    "No E-Mail", 0
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: 2b2e0921-0acb-5aa5-a532-d4978c94be96
+
+	measure 'Chart CI Low pp' =
+			SWITCH(
+			    SELECTEDVALUE(Campaign[Group]),
+			    "Mens E-Mail", [CI Low Men pp],
+			    "Womens E-Mail", [CI Low Women pp]
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: 732df320-d3b0-53bd-9e9b-065992709a3c
+
+	measure 'Chart CI High pp' =
+			SWITCH(
+			    SELECTEDVALUE(Campaign[Group]),
+			    "Mens E-Mail", [CI High Men pp],
+			    "Womens E-Mail", [CI High Women pp]
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: 4c1b1d4f-f978-5546-b9e4-62eb43332ee4
+
+	measure 'Segment Men Uplift pp' = CALCULATE(SUM('Segment Uplift'[Uplift pp]), REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail")
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: d989bcf2-d4b7-58da-88f1-f41d6137d9fb
+
+	measure 'Segment Men CI Low pp' = CALCULATE(SUM('Segment Uplift'[CI Low pp]), REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail")
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: ec7fcf5a-6a15-5c98-b726-dae1819de0ad
+
+	measure 'Segment Men CI High pp' = CALCULATE(SUM('Segment Uplift'[CI High pp]), REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail")
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: d4c42961-d296-571e-9526-c78df9079bcc
+
+	measure 'Segment Women Uplift pp' = CALCULATE(SUM('Segment Uplift'[Uplift pp]), REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail")
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: 237cfa93-7f3b-54f0-a170-528ed1630969
+
+	measure 'Segment Women CI Low pp' = CALCULATE(SUM('Segment Uplift'[CI Low pp]), REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail")
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: 344599d5-5e4e-5e94-8907-83f651524d1f
+
+	measure 'Segment Women CI High pp' = CALCULATE(SUM('Segment Uplift'[CI High pp]), REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail")
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Chart
+		lineageTag: 450eb101-5181-5ae5-806d-fe93c2031336
+
+	measure 'Headline Result' =
+			IF(
+			    [CI Low Men pp] > 0 && [CI Low Men vs Women pp] > 0,
+			    "Send the Men's e-mail: it lifts conversion by " & FORMAT([Uplift Men pp], "+0.00;-0.00;0.00", "en-US")
+			        & " pp and pays off if an e-mail costs less than $" & FORMAT([Break-even Men], "0.00", "en-US"),
+			    "Review the result: the Men's e-mail is not the clear winner"
+			)
+		displayFolder: Narrative
+		lineageTag: bd69aa01-6821-5333-9e3f-439ae0404181
+
+	measure 'Card Men Uplift' = FORMAT([Uplift Men pp], "+0.00;-0.00;0.00", "en-US") & " pp"
+		displayFolder: Narrative
+		lineageTag: c27ca57e-9d3f-5b88-a5f7-8ae9becd4149
+
+	measure 'Card Men Title' = "Men's e-mail: conversion " & FORMAT([Control Conv Rate], "0.00%", "en-US") & " → " & FORMAT([Conv Rate Men], "0.00%", "en-US")
+		displayFolder: Narrative
+		lineageTag: 961c0e03-816e-507e-b823-3a87e8456b26
+
+	measure 'Card Men Subtitle' = "Uplift vs no e-mail · 95% CI " & FORMAT([CI Low Men pp], "+0.00;-0.00;0.00", "en-US") & " to " & FORMAT([CI High Men pp], "+0.00;-0.00;0.00", "en-US") & " pp"
+		displayFolder: Narrative
+		lineageTag: 7cb3cbaa-e87f-5699-9e72-eb55b6cf9c2f
+
+	measure 'Card Women Uplift' = FORMAT([Uplift Women pp], "+0.00;-0.00;0.00", "en-US") & " pp"
+		displayFolder: Narrative
+		lineageTag: 86dcca83-472d-5d4f-a59e-5613eed98384
+
+	measure 'Card Women Title' = "Women's e-mail: conversion " & FORMAT([Control Conv Rate], "0.00%", "en-US") & " → " & FORMAT([Conv Rate Women], "0.00%", "en-US")
+		displayFolder: Narrative
+		lineageTag: a2b6b4e2-7940-519a-afa0-7a52644f24f6
+
+	measure 'Card Women Subtitle' = "Uplift vs no e-mail · 95% CI " & FORMAT([CI Low Women pp], "+0.00;-0.00;0.00", "en-US") & " to " & FORMAT([CI High Women pp], "+0.00;-0.00;0.00", "en-US") & " pp"
+		displayFolder: Narrative
+		lineageTag: 29b6e70f-38d6-54c8-b134-eea226cd8eae
+
+	measure 'Card Break-even' = "$" & FORMAT([Break-even Men], "0.00", "en-US")
+		displayFolder: Narrative
+		lineageTag: c17da1e7-e32e-5b90-951e-2c6429109b9d
+
+	measure 'Card Break-even Title' =
+			IF(
+			    [Break-even Men] > [Break-even Women],
+			    "Men's e-mail breaks even at a higher cost",
+			    "Women's e-mail breaks even at a higher cost"
+			)
+		displayFolder: Narrative
+		lineageTag: 0ae0a393-d469-57f7-8908-e59030abb2be
+
+	measure 'Card Break-even Subtitle' =
+			"95% CI $" & FORMAT([Break-even Low Men], "0.00", "en-US") & " to $" & FORMAT([Break-even High Men], "0.00", "en-US")
+			    & " · Women's $" & FORMAT([Break-even Women], "0.00", "en-US") & " ($" & FORMAT([Break-even Low Women], "0.00", "en-US") & " to $" & FORMAT([Break-even High Women], "0.00", "en-US") & ")"
+		displayFolder: Narrative
+		lineageTag: 653eee1d-82ab-5bf0-bba5-f4c8e933b137
+
+	measure 'Title Uplift Chart' =
+			IF(
+			    [CI Low Men pp] > 0 && [CI Low Women pp] > 0,
+			    "Both e-mails lift conversion; Men's e-mail by " & FORMAT(DIVIDE([Uplift Men pp], [Uplift Women pp]), "0.0", "en-US") & " times as much",
+			    "Not every e-mail shows a clear conversion lift"
+			)
+		displayFolder: Narrative
+		lineageTag: ae095e11-34e9-570f-96a7-9c1630f7381c
+
+	measure 'Subtitle Uplift Chart' =
+			"Uplift vs no e-mail, pp. 95% CI: Men's " & FORMAT([CI Low Men pp], "+0.00;-0.00;0.00", "en-US") & " to " & FORMAT([CI High Men pp], "+0.00;-0.00;0.00", "en-US")
+			    & ", Women's " & FORMAT([CI Low Women pp], "+0.00;-0.00;0.00", "en-US") & " to " & FORMAT([CI High Women pp], "+0.00;-0.00;0.00", "en-US")
+			    & ". Men's minus Women's " & FORMAT([Uplift Men vs Women pp], "+0.00;-0.00;0.00", "en-US") & " (" & FORMAT([CI Low Men vs Women pp], "+0.00;-0.00;0.00", "en-US") & " to " & FORMAT([CI High Men vs Women pp], "+0.00;-0.00;0.00", "en-US") & ")."
+			    & " Holm p " & IF([Conversion p Holm Max] < 0.001, "< 0.001 for all three", "up to " & FORMAT([Conversion p Holm Max], "0.000", "en-US"))
+		displayFolder: Narrative
+		lineageTag: 4cb2809c-331c-5836-a807-862796a75774
+
+	measure 'Title Net Chart' =
+			"Men's e-mail stays profitable up to $" & FORMAT([Break-even Men], "0.00", "en-US")
+			    & " per e-mail, Women's up to $" & FORMAT([Break-even Women], "0.00", "en-US")
+		displayFolder: Narrative
+		lineageTag: 085df21f-1d9e-53bd-850d-e09738d81242
+
+	measure 'Buyer Spend Clear Differences' =
+			COUNTROWS(
+			    CALCULATETABLE(
+			        FILTER('Test Results', 'Test Results'[CI Low] > 0 || 'Test Results'[CI High] < 0),
+			        REMOVEFILTERS('Test Results'),
+			        'Test Results'[Metric] = "Revenue per buyer"
+			    )
+			) + 0
+		formatString: 0
+		displayFolder: Narrative\Numbers
+		lineageTag: 59cf67bc-11c6-5eec-bc78-d135222ed6d2
+
+	measure 'Headline Drivers' =
+			VAR Control = CALCULATE([Visit to Purchase Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail")
+			VAR MoreBuyers = [Conv Rate Men] > [Control Conv Rate] && [Conv Rate Women] > [Control Conv Rate]
+			VAR MoreVisitors = CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail") > CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail")
+			    && CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail") > CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail")
+			RETURN
+			    IF(
+			        MoreBuyers && MoreVisitors && [Buyer Spend Clear Differences] = 0,
+			        "The extra revenue comes from more visitors and buyers, not from bigger purchases",
+			        "Check the revenue decomposition: purchase size or traffic does not follow the usual pattern"
+			    )
+		displayFolder: Narrative
+		lineageTag: 31e2d2f5-ad38-54e3-8e8d-ab1945ff2bcb
+
+	measure 'Subtitle Drivers' =
+			"Control / Men's / Women's: visit rate " & FORMAT(CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail"), "0.0%", "en-US") & " / " & FORMAT(CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail"), "0.0%", "en-US") & " / " & FORMAT(CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail"), "0.0%", "en-US")
+			    & " · buyers among visitors " & FORMAT(CALCULATE([Visit to Purchase Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail"), "0.0%", "en-US") & " / " & FORMAT(CALCULATE([Visit to Purchase Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail"), "0.0%", "en-US") & " / " & FORMAT(CALCULATE([Visit to Purchase Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail"), "0.0%", "en-US")
+		displayFolder: Narrative
+		lineageTag: 826ccded-aac8-50e4-9701-1bbe4ed56400
+
+	measure 'Title Funnel Men' = "Men's e-mail: " & FORMAT(CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail"), "0.0%", "en-US") & " visit, " & FORMAT(CALCULATE([Visit to Purchase Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail"), "0.0%", "en-US") & " of visitors buy"
+		displayFolder: Narrative
+		lineageTag: 5afb2b4c-9a4f-567d-8fff-519e2bec2e8d
+
+	measure 'Title Funnel Women' = "Women's e-mail: " & FORMAT(CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail"), "0.0%", "en-US") & " visit, " & FORMAT(CALCULATE([Visit to Purchase Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail"), "0.0%", "en-US") & " of visitors buy"
+		displayFolder: Narrative
+		lineageTag: 9447fbf2-c388-512d-a993-afe1d5928394
+
+	measure 'Title Funnel Control' = "Control (no e-mail): " & FORMAT(CALCULATE([Visit Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail"), "0.0%", "en-US") & " visit, " & FORMAT(CALCULATE([Visit to Purchase Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail"), "0.0%", "en-US") & " of visitors buy"
+		displayFolder: Narrative
+		lineageTag: b4f280d4-1e43-5fb4-94c4-6caddf2f3a03
+
+	measure 'Title Revenue per Recipient' =
+			VAR Men = CALCULATE([Revenue per Recipient], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail")
+			VAR Women = CALCULATE([Revenue per Recipient], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail")
+			VAR Control = CALCULATE([Revenue per Recipient], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail")
+			RETURN
+			    IF(Men > Women, "Men's e-mail earns the most per recipient: $", "Revenue per recipient, Men's e-mail: $")
+			        & FORMAT(Men, "0.00", "en-US") & " vs $" & FORMAT(Control, "0.00", "en-US") & " without e-mail"
+		displayFolder: Narrative
+		lineageTag: 8c9f4cec-44fa-58f1-a7b7-47f767fae3ee
+
+	measure 'Title Buyer Share' =
+			IF(
+			    [Conv Rate Men] > [Control Conv Rate] && [Conv Rate Women] > [Control Conv Rate],
+			    "More recipients buy after either e-mail",
+			    "Not every e-mail brings more buyers"
+			)
+		displayFolder: Narrative
+		lineageTag: 50e21fb7-21ce-5b97-8c4e-9666b2b76111
+
+	measure 'Title Revenue per Buyer' =
+			IF(
+			    [Buyer Spend Clear Differences] = 0,
+			    "Spend per buyer shows no clear difference",
+			    "Spend per buyer differs between groups"
+			)
+		displayFolder: Narrative
+		lineageTag: f78ba1bc-1544-5d66-9ec5-d96a14cb486b
+
+	measure 'Segments Shown' =
+			CALCULATE(
+			    COUNTROWS('Segment Uplift'),
+			    REMOVEFILTERS('Segment Uplift'),
+			    REMOVEFILTERS(Campaign),
+			    'Segment Uplift'[Group] = "Mens E-Mail",
+			    'Segment Uplift'[Dimension] IN {"newbie", "history_segment"}
+			)
+		formatString: 0
+		displayFolder: Narrative\Numbers
+		lineageTag: a357ff44-5cef-5a2d-ad6d-e44b4de06bbe
+
+	measure 'Segments Men Clear' =
+			CALCULATE(
+			    COUNTROWS('Segment Uplift'),
+			    REMOVEFILTERS('Segment Uplift'),
+			    REMOVEFILTERS(Campaign),
+			    'Segment Uplift'[Group] = "Mens E-Mail",
+			    'Segment Uplift'[Dimension] IN {"newbie", "history_segment"},
+			    'Segment Uplift'[CI Low pp] > 0
+			) + 0
+		formatString: 0
+		displayFolder: Narrative\Numbers
+		lineageTag: 1ce07467-36b3-5bab-892f-f9e8888dd69c
+
+	measure 'Women Existing Uplift' =
+			CALCULATE(
+			    MAX('Segment Uplift'[Uplift pp]),
+			    REMOVEFILTERS('Segment Uplift'),
+			    REMOVEFILTERS(Campaign),
+			    'Segment Uplift'[Group] = "Womens E-Mail",
+			    'Segment Uplift'[Dimension] = "newbie",
+			    'Segment Uplift'[Level] = "Existing"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: d01ca9c1-f274-5c66-99d7-54cc959eeb48
+
+	measure 'Women Existing CI Low' =
+			CALCULATE(
+			    MAX('Segment Uplift'[CI Low pp]),
+			    REMOVEFILTERS('Segment Uplift'),
+			    REMOVEFILTERS(Campaign),
+			    'Segment Uplift'[Group] = "Womens E-Mail",
+			    'Segment Uplift'[Dimension] = "newbie",
+			    'Segment Uplift'[Level] = "Existing"
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Narrative\Numbers
+		lineageTag: 7a9aef45-418d-5a0f-a280-ac4fbe276276
+
+	measure 'Spend Groups' =
+			CALCULATE(
+			    COUNTROWS('Segment Uplift'),
+			    REMOVEFILTERS('Segment Uplift'),
+			    REMOVEFILTERS(Campaign),
+			    'Segment Uplift'[Group] = "Mens E-Mail",
+			    'Segment Uplift'[Dimension] = "history_segment"
+			)
+		formatString: 0
+		displayFolder: Narrative\Numbers
+		lineageTag: 9cd20ee6-97f9-5c29-85e8-64550721d27a
+
+	measure 'Spend Groups Men Positive' =
+			CALCULATE(
+			    COUNTROWS('Segment Uplift'),
+			    REMOVEFILTERS('Segment Uplift'),
+			    REMOVEFILTERS(Campaign),
+			    'Segment Uplift'[Group] = "Mens E-Mail",
+			    'Segment Uplift'[Dimension] = "history_segment",
+			    'Segment Uplift'[Uplift pp] > 0
+			) + 0
+		formatString: 0
+		displayFolder: Narrative\Numbers
+		lineageTag: 21e431a4-3adc-5dce-9a8e-1d1a8cb0a91e
+
+	measure 'Spend Groups Women Not Positive' =
+			CALCULATE(
+			    COUNTROWS('Segment Uplift'),
+			    REMOVEFILTERS('Segment Uplift'),
+			    REMOVEFILTERS(Campaign),
+			    'Segment Uplift'[Group] = "Womens E-Mail",
+			    'Segment Uplift'[Dimension] = "history_segment",
+			    'Segment Uplift'[Uplift pp] <= 0
+			) + 0
+		formatString: 0
+		displayFolder: Narrative\Numbers
+		lineageTag: 0ddfec8b-0127-56df-89cc-c71988e95d61
+
+	measure 'Headline Segments' =
+			"Hypothesis: Men's e-mail clearly lifts conversion in " & [Segments Men Clear] & " of " & [Segments Shown] & " segments"
+			    & IF(
+			        [Women Existing CI Low] <= 0 && [Spend Groups Women Not Positive] > 0,
+			        "; Women's looks weaker for existing and mid-spend customers"
+			    )
+		displayFolder: Narrative
+		lineageTag: cdd93980-7ad9-59c1-ba23-70ab10c2dbf0
+
+	measure 'Title Newbie Chart' =
+			"Existing customers: Women's uplift " & FORMAT([Women Existing Uplift], "+0.00;-0.00;0.00", "en-US") & " pp, "
+			    & IF([Women Existing CI Low] <= 0, "interval includes zero", "interval above zero")
+		displayFolder: Narrative
+		lineageTag: a2fc4a11-d695-5c45-a2c5-80402f272b52
+
+	measure 'Title History Chart' =
+			"Men's is above zero in " & [Spend Groups Men Positive] & " of " & [Spend Groups]
+			    & " spend groups; Women's is at or below zero in " & [Spend Groups Women Not Positive]
+		displayFolder: Narrative
+		lineageTag: 62f03155-cf07-57cb-b81e-5a25caf3ac90
+
+	measure 'Max Numeric SMD' = CALCULATE([Max Balance Effect], REMOVEFILTERS('Balance Checks'), 'Balance Checks'[Type] = "numeric")
+		formatString: 0.0000
+		displayFolder: Narrative\Numbers
+		lineageTag: 601aebc1-a12b-5f27-ac6c-51378a644724
+
+	measure 'Max Cramers V' = CALCULATE([Max Balance Effect], REMOVEFILTERS('Balance Checks'), 'Balance Checks'[Type] = "categorical")
+		formatString: 0.0000
+		displayFolder: Narrative\Numbers
+		lineageTag: 3dba3730-7627-5d42-be82-290fb0423c1a
+
+	/// Effect sizes below this value are treated as negligible
+	measure 'Balance Threshold' = 0.1
+		formatString: 0.0
+		displayFolder: Narrative\Numbers
+		lineageTag: 6baa11e7-39ba-50d5-b568-a36893b7d5da
+
+	measure 'Max Effect All' = CALCULATE([Max Balance Effect], REMOVEFILTERS('Balance Checks'))
+		formatString: 0.0000
+		displayFolder: Narrative\Numbers
+		lineageTag: c3c04df8-d7f6-5331-93fa-a9c03467e9c8
+
+	measure 'SRM Passed' = [SRM p-value] >= MAX(SRM[Threshold])
+		displayFolder: Narrative\Numbers
+		lineageTag: 16b6384a-f1f9-5609-bd12-bce3b7bf725a
+
+	measure 'Headline Quality' =
+			IF(
+			    [SRM Passed] && [Max Effect All] < [Balance Threshold],
+			    "Quality checks passed: groups are balanced (largest effect size " & FORMAT([Max Effect All], "0.0000", "en-US")
+			        & ") and the split matches the randomisation (SRM p = " & FORMAT([SRM p-value], "0.00", "en-US") & ")",
+			    "Check the split before trusting the result: SRM p = " & FORMAT([SRM p-value], "0.0000", "en-US")
+			        & ", largest effect size " & FORMAT([Max Effect All], "0.000", "en-US")
+			)
+		displayFolder: Narrative
+		lineageTag: 27a2e769-5ab2-5180-9b5a-bcd0b614cfb2
+
+	measure 'Title SRM Verdict' = IF([SRM Passed], "No sample ratio mismatch detected", "Sample ratio mismatch: do not trust the comparison")
+		displayFolder: Narrative
+		lineageTag: 74152c73-b03c-51a4-8207-6863636e0e36
+
+	measure 'Title SRM p' =
+			"SRM p = " & FORMAT([SRM p-value], "0.00", "en-US")
+			    & IF([SRM Passed], ": group sizes match an equal split", ": group sizes do not match an equal split")
+		displayFolder: Narrative
+		lineageTag: d0bfc23f-425d-54a2-a06c-d7067c52baf9
+
+	measure 'Subtitle SRM p' = "Alarm only if p is below " & FORMAT(MAX(SRM[Threshold]), "0.000", "en-US")
+		displayFolder: Narrative
+		lineageTag: 0f80a903-a6fa-5c0a-bb43-01d2a7d689ea
+
+	measure 'Title Max Effect' =
+			"Largest imbalance " & FORMAT([Max Effect All], "0.0000", "en-US")
+			    & IF([Max Effect All] < [Balance Threshold], " is far below ", " is not below ") & FORMAT([Balance Threshold], "0.0", "en-US")
+		displayFolder: Narrative
+		lineageTag: a2660847-8d99-5626-8d41-447980ee62bb
+
+	measure 'Subtitle Max Effect' =
+			"Numeric: max |SMD| " & FORMAT([Max Numeric SMD], "0.0000", "en-US")
+			    & " · categorical: max Cramér's V " & FORMAT([Max Cramers V], "0.0000", "en-US")
+		displayFolder: Narrative
+		lineageTag: b3c9cb3e-084b-5377-a06b-ffa02971ddab
+
+	measure 'Title Customers' = "All " & FORMAT(CALCULATE([Customers], REMOVEFILTERS(Campaign)), "#,0", "en-US") & " customers are in the comparison"
+		displayFolder: Narrative
+		lineageTag: 43af9dba-cb0d-5217-986a-9f563d5f465f
+
+	measure 'Title Group Share' =
+			"Each group holds " & FORMAT(MINX(ALL(Campaign), [Group Share]), "0.0%", "en-US")
+			    & " to " & FORMAT(MAXX(ALL(Campaign), [Group Share]), "0.0%", "en-US") & " of customers"
+		displayFolder: Narrative
+		lineageTag: b6fc6bed-76c8-5c34-8cfc-9e29ae5af244
+
+	measure 'Title Balance Table' =
+			IF(
+			    CALCULATE(MIN('Balance Checks'[p Holm]), REMOVEFILTERS('Balance Checks')) >= 0.05,
+			    "No customer attribute differs significantly between the groups",
+			    "At least one customer attribute differs between the groups"
+			)
+		displayFolder: Narrative
+		lineageTag: 03ff8d5d-5fb2-5a12-9262-6fdf2bfc7017
+
+	measure 'Title Balance Chart' =
+			IF([Max Effect All] < [Balance Threshold], "Every effect size stays below ", "Some effect sizes reach ")
+			    & FORMAT([Balance Threshold], "0.0", "en-US")
+		displayFolder: Narrative
+		lineageTag: 85f59201-8c7b-50e1-aeee-b103bb9f8bf9
+
+	measure 'Headline Tests' =
+			VAR Tested = CALCULATE(COUNTROWS('Test Results'), REMOVEFILTERS('Test Results'), 'Test Results'[Significant] <> "not tested")
+			VAR Passed = CALCULATE(COUNTROWS('Test Results'), REMOVEFILTERS('Test Results'), 'Test Results'[Significant] = "Yes") + 0
+			RETURN
+			    IF(Passed = Tested, "All " & Tested, Passed & " of " & Tested)
+			        & " tested comparisons are significant after Holm correction"
+			        & IF([Buyer Spend Clear Differences] = 0, "; revenue per buyer shows no clear difference")
+		displayFolder: Narrative
+		lineageTag: 9115091e-c93e-5cdb-8897-4d9c3903f869
+
+	/// Background for rows that are not significant or not tested
+	measure 'Row Highlight Color' =
+			IF(
+			    SELECTEDVALUE('Test Results'[Significant]) IN {"No", "not tested"},
+			    "#E0E0E0"
+			)
+		displayFolder: Narrative
+		lineageTag: e8df616f-cb62-558a-8dd2-c3d4e2552ce5
+
+	column Metric
+		dataType: string
+		lineageTag: 52e283c1-7e44-52cb-b4f4-46dda15fba7e
+		summarizeBy: none
+		sourceColumn: Metric
+		sortByColumn: 'Metric Sort'
+
+	column 'Metric Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7db6fe14-72aa-581f-bb76-b96e5f5edc7a
+		summarizeBy: none
+		sourceColumn: Metric Sort
+
+	column Role
+		dataType: string
+		lineageTag: 85a3d42b-46dc-5394-96fc-e9e924d32eb6
+		summarizeBy: none
+		sourceColumn: Role
+
+	column Hypothesis
+		dataType: string
+		lineageTag: 779e272f-5715-56f5-937a-1fcb61c75f7c
+		summarizeBy: none
+		sourceColumn: Hypothesis
+
+	column Comparison
+		dataType: string
+		lineageTag: 1144fa13-cfb5-58e5-851f-d1537cc1a171
+		summarizeBy: none
+		sourceColumn: Comparison
+
+	column Test
+		dataType: string
+		lineageTag: ff5e49bc-8311-5ec7-91b6-7e0273fd1b20
+		summarizeBy: none
+		sourceColumn: Test
+
+	column Unit
+		dataType: string
+		lineageTag: 07698db8-5fa1-5f68-aab6-9a6bab3c9b6b
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column 'Group Value'
+		dataType: double
+		formatString: #,0.000
+		lineageTag: ecae0414-4471-5c1a-a15c-b99e539016f9
+		summarizeBy: none
+		sourceColumn: Group Value
+
+	column 'Baseline Value'
+		dataType: double
+		formatString: #,0.000
+		lineageTag: 88b3e177-cfb8-5246-b802-1269aea4d6db
+		summarizeBy: none
+		sourceColumn: Baseline Value
+
+	column Difference
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: bcfb0072-b1dd-5329-8c9d-192f2d7c1fc5
+		summarizeBy: none
+		sourceColumn: Difference
+
+	column 'CI Low'
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: 9e5830e9-a3e3-5d1b-8b74-b836a10a02b4
+		summarizeBy: none
+		sourceColumn: CI Low
+
+	column 'CI High'
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: a1052956-def1-5242-b6d9-a6a06a00f71a
+		summarizeBy: none
+		sourceColumn: CI High
+
+	column 'CI Method'
+		dataType: string
+		lineageTag: 8f3ab9d7-7f92-55b7-ac23-ca1a461e45f0
+		summarizeBy: none
+		sourceColumn: CI Method
+
+	column 'Relative Lift'
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 6a0657ab-bd66-5466-9f70-608bc418d352
+		summarizeBy: none
+		sourceColumn: Relative Lift
+
+	column 'p Raw'
+		dataType: double
+		formatString: 0.00E+00
+		lineageTag: dc5ac183-3402-50a8-b5a6-f8c0881426c4
+		summarizeBy: none
+		sourceColumn: p Raw
+
+	column 'p Holm'
+		dataType: double
+		formatString: 0.00E+00
+		lineageTag: b174797e-16c3-5331-a0a6-1d409b0cd795
+		summarizeBy: none
+		sourceColumn: p Holm
+
+	column 'p Bonferroni'
+		dataType: double
+		formatString: 0.00E+00
+		lineageTag: c082d410-eb95-5386-aceb-57bd716b7e46
+		summarizeBy: none
+		sourceColumn: p Bonferroni
+
+	column 'p Mann-Whitney Holm'
+		dataType: double
+		formatString: 0.00E+00
+		lineageTag: 84ed08cb-a561-5d0f-95c8-1e1ed536eb2c
+		summarizeBy: none
+		sourceColumn: p Mann-Whitney Holm
+
+	column Significant
+		dataType: string
+		lineageTag: 71eff28d-a4fc-558f-9048-97be3973ac88
+		summarizeBy: none
+		sourceColumn: Significant
+
+	partition 'Test Results' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "reporting", Item = "test_results"]}[Data],
+				    MetricName = Table.AddColumn(Data, "Metric Name", each if [metric] = "conversion" then "Conversion" else if [metric] = "visit" then "Visit rate" else if [metric] = "spend_per_customer" then "Revenue per recipient" else "Revenue per buyer", type text),
+				    MetricSort = Table.AddColumn(MetricName, "Metric Sort", each if [metric] = "conversion" then 1 else if [metric] = "visit" then 2 else if [metric] = "spend_per_customer" then 3 else 4, Int64.Type),
+				    Comparison = Table.AddColumn(MetricSort, "Comparison", each [hypothesis] & ": " & [group] & " vs " & [baseline], type text),
+				    Unit = Table.AddColumn(Comparison, "Unit", each if [metric] = "conversion" or [metric] = "visit" then "pp" else "$", type text),
+				    Scale = Table.AddColumn(Unit, "Scale", each if [Unit] = "pp" then 100 else 1, Int64.Type),
+				    ValueGroup = Table.AddColumn(Scale, "Group Value", each [value_group] * [Scale], type number),
+				    ValueBase = Table.AddColumn(ValueGroup, "Baseline Value", each [value_baseline] * [Scale], type number),
+				    Difference = Table.AddColumn(ValueBase, "Difference", each [diff] * [Scale], type number),
+				    // spend per buyer has a bootstrap interval only
+				    Low = Table.AddColumn(Difference, "CI Low", each (if [ci_low] = null then [boot_ci_low] else [ci_low]) * [Scale], type number),
+				    High = Table.AddColumn(Low, "CI High", each (if [ci_high] = null then [boot_ci_high] else [ci_high]) * [Scale], type number),
+				    Significant = Table.AddColumn(High, "Significant", each if [p_holm] = null then "not tested" else if [p_holm] < 0.05 then "Yes" else "No", type text),
+				    // conversion and visit: two_proportion_test; revenue per recipient: welch_test; per buyer: bootstrap
+				    Method = Table.AddColumn(Significant, "CI Method", each if [metric] = "spend_per_buyer" then "Bootstrap percentile" else if [metric] = "spend_per_customer" then "Welch t" else "Wald (normal)", type text),
+				    Selected = Table.SelectColumns(Method, {"Metric Name", "Metric Sort", "role", "hypothesis", "Comparison", "test", "Unit", "Group Value", "Baseline Value", "Difference", "CI Low", "CI High", "relative_lift", "p_raw", "p_holm", "p_bonferroni", "p_mannwhitney_holm", "Significant", "CI Method"}),
+				    Renamed = Table.RenameColumns(Selected, {{"Metric Name", "Metric"}, {"role", "Role"}, {"hypothesis", "Hypothesis"}, {"test", "Test"}, {"relative_lift", "Relative Lift"}, {"p_raw", "p Raw"}, {"p_holm", "p Holm"}, {"p_bonferroni", "p Bonferroni"}, {"p_mannwhitney_holm", "p Mann-Whitney Holm"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Relative Lift", type number}, {"p Raw", type number}, {"p Holm", type number}, {"p Bonferroni", type number}, {"p Mann-Whitney Holm", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

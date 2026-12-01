@@ -1,0 +1,63 @@
+table 'Business Sensitivity'
+	lineageTag: 66f64057-f470-5cd0-a47a-2ed79baac818
+
+	/// Extra revenue per recipient: above this e-mail cost the campaign loses money
+	measure 'Break-even Cost' = MAX('Business Sensitivity'[Break-even])
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		lineageTag: 1378d69a-e1f3-5516-9a37-b9a8665dfd75
+
+	column Group
+		dataType: string
+		isHidden
+		lineageTag: 29db2f50-2fc9-583a-bcd8-7dd4d9b6518f
+		summarizeBy: none
+		sourceColumn: Group
+
+	column 'Assumed Cost'
+		dataType: double
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		lineageTag: 5e17b25b-0208-510d-a684-ac83561b73c1
+		summarizeBy: none
+		sourceColumn: Assumed Cost
+
+	column Break-even
+		dataType: double
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		lineageTag: a0d61f2d-a093-5518-87d8-7287e3126cc3
+		summarizeBy: none
+		sourceColumn: Break-even
+
+	column 'Net per 1000'
+		dataType: double
+		formatString: +\$#,0;-\$#,0;\$0
+		lineageTag: f134ce66-ca2b-5bb8-9503-1237316ee650
+		summarizeBy: none
+		sourceColumn: Net per 1000
+
+	column 'Net CI Low'
+		dataType: double
+		formatString: +\$#,0;-\$#,0;\$0
+		lineageTag: 8c3314e2-28b9-5581-ae8a-2445fbec3cad
+		summarizeBy: none
+		sourceColumn: Net CI Low
+
+	column 'Net CI High'
+		dataType: double
+		formatString: +\$#,0;-\$#,0;\$0
+		lineageTag: 6ff26ed6-ed9e-578c-aa49-213ea0f84163
+		summarizeBy: none
+		sourceColumn: Net CI High
+
+	partition 'Business Sensitivity' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "reporting", Item = "business_sensitivity"]}[Data],
+				    Renamed = Table.RenameColumns(Data, {{"email", "Group"}, {"assumed_cost", "Assumed Cost"}, {"break_even_cost", "Break-even"}, {"net_per_1000", "Net per 1000"}, {"net_per_1000_ci_low", "Net CI Low"}, {"net_per_1000_ci_high", "Net CI High"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Group", type text}, {"Assumed Cost", type number}, {"Break-even", type number}, {"Net per 1000", type number}, {"Net CI Low", type number}, {"Net CI High", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

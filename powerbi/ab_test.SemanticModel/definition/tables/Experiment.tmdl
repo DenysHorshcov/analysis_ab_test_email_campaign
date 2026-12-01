@@ -1,0 +1,137 @@
+table Experiment
+	lineageTag: c2ce1848-c931-5fd5-99a5-eee4381ea390
+
+	measure Customers = DISTINCTCOUNT(Experiment[CustomerKey])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 2d13ad8b-b68a-5a15-9da4-701a009df4ec
+
+	measure Visits = SUM(Experiment[Visit])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: f8a635db-50a7-5ebd-a220-1b6d9a3adad3
+
+	measure Conversions = SUM(Experiment[Conversion])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 091e5cd2-8629-58d0-82ab-65134b5abd6e
+
+	measure 'Total Spend' = SUM(Experiment[Spend])
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Volume
+		lineageTag: 551281c9-0539-5055-bcdc-8b8bea4f2738
+
+	measure 'Visit Rate' = DIVIDE([Visits], [Customers])
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: Rates
+		lineageTag: 4ec84d7e-5cce-5e72-8292-f6c904c03e3f
+
+	measure 'Conversion Rate' = DIVIDE([Conversions], [Customers])
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: Rates
+		lineageTag: 22939550-b535-557b-a09a-5458bc5bdd9c
+
+	/// ARPU-equivalent: per recipient, zeros included
+	measure 'Revenue per Recipient' = DIVIDE([Total Spend], [Customers])
+		formatString: \$0.000
+		displayFolder: Rates
+		lineageTag: 61197696-d708-517a-b73c-9363c2f976df
+
+	/// Share of visitors who bought
+	measure 'Visit to Purchase Rate' = DIVIDE([Conversions], [Visits])
+		formatString: 0.0%
+		displayFolder: Rates
+		lineageTag: 755530ba-8f79-507e-ac52-8ecd596fbd66
+
+	/// ARPPU-equivalent. Revenue per Recipient = Conversion Rate x Revenue per Buyer
+	measure 'Revenue per Buyer' = DIVIDE([Total Spend], [Conversions])
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Rates
+		lineageTag: 6865c982-d180-5422-bfce-3822d3b1ff38
+
+	/// Conversion rate of the control group, whatever group the visual filters
+	measure 'Control Conv Rate' = CALCULATE([Conversion Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail")
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: Uplift
+		lineageTag: eeba0c47-310e-5b61-b30a-8c1f325983fd
+
+	/// Percentage points above control
+	measure 'Uplift (pp)' =
+			IF(
+			    HASONEVALUE(Campaign[Group]),
+			    ([Conversion Rate] - [Control Conv Rate]) * 100
+			)
+		formatString: +0.000 \p\p;-0.000 \p\p;0.000 \p\p
+		displayFolder: Uplift
+		lineageTag: 27ccc742-6fa1-53c3-b11b-a6ca3791b40b
+
+	measure 'Relative Lift' =
+			IF(
+			    HASONEVALUE(Campaign[Group]),
+			    DIVIDE([Conversion Rate] - [Control Conv Rate], [Control Conv Rate])
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Uplift
+		lineageTag: c5394d19-26ea-512f-8b17-060c3e6319ff
+
+	/// Share of customers in the group, used for the SRM check
+	measure 'Group Share' = DIVIDE([Customers], CALCULATE([Customers], REMOVEFILTERS(Campaign)))
+		formatString: 0.00%
+		displayFolder: Quality
+		lineageTag: a20eff5d-6e11-534d-9e22-4f925147aee8
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f6c69d8-e138-51ee-b28a-1352a16996d2
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column Group
+		dataType: string
+		isHidden
+		lineageTag: 59fcb302-48bf-516e-8bdf-a8009ed08313
+		summarizeBy: none
+		sourceColumn: Group
+
+	column Visit
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c07d0222-976d-51e4-8fa4-ee3c10066b0b
+		summarizeBy: none
+		sourceColumn: Visit
+
+	column Conversion
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3ffd0de-13eb-5ae1-bddb-1c3c9b2e4b69
+		summarizeBy: none
+		sourceColumn: Conversion
+
+	column Spend
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		lineageTag: 2fd1e8f6-8158-54b1-aefa-a8175c2525f4
+		summarizeBy: none
+		sourceColumn: Spend
+
+	partition Experiment = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Assignments = Table.SelectColumns(Source{[Schema = "public", Item = "assignments"]}[Data], {"customer_id", "segment"}),
+				    Outcomes = Table.SelectColumns(Source{[Schema = "public", Item = "outcomes"]}[Data], {"customer_id", "visit", "conversion", "spend"}),
+				    Merged = Table.NestedJoin(Assignments, {"customer_id"}, Outcomes, {"customer_id"}, "o", JoinKind.Inner),
+				    Expanded = Table.ExpandTableColumn(Merged, "o", {"visit", "conversion", "spend"}),
+				    Renamed = Table.RenameColumns(Expanded, {{"customer_id", "CustomerKey"}, {"segment", "Group"}, {"visit", "Visit"}, {"conversion", "Conversion"}, {"spend", "Spend"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"CustomerKey", Int64.Type}, {"Group", type text}, {"Visit", Int64.Type}, {"Conversion", Int64.Type}, {"Spend", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

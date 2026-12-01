@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 532.25490882288818,
+            "y": 354.26913943506491
+          },
+          "nodeIndex": "Experiment",
+          "nodeLineageTag": "c2ce1848-c931-5fd5-99a5-eee4381ea390",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1050.4700656446955,
+            "y": 263.45352644785868
+          },
+          "nodeIndex": "Balance Checks",
+          "nodeLineageTag": "3d0a84ae-d2b3-585f-8278-8b6866987e20",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.916023097536822,
+            "y": -50
+          },
+          "nodeIndex": "Business Sensitivity",
+          "nodeLineageTag": "66f64057-f470-5cd0-a47a-2ed79baac818",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.00588299164724,
+            "y": 151.19985876803389
+          },
+          "nodeIndex": "Campaign",
+          "nodeLineageTag": "e23237e0-6802-5629-94f7-6db33ce7da08",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 816.47006564469564,
+            "y": 424.90705289571736
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "9d70e7ce-af8e-5736-96d3-919c94c27006",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 291.72945721291842
+          },
+          "nodeIndex": "Segment Uplift",
+          "nodeLineageTag": "fb7f5236-82b7-58cc-bfee-af91d43056e3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1334.4700656446955,
+            "y": 263.45352644785868
+          },
+          "nodeIndex": "SRM",
+          "nodeLineageTag": "707bdb24-db78-5266-afc9-68fe6ec914d1",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1618.4700656446955,
+            "y": 237.45352644785868
+          },
+          "nodeIndex": "Test Results",
+          "nodeLineageTag": "30d723e3-93a2-55b1-87aa-ea689135fd0c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1852.4700656446955,
+            "y": 237.45352644785868
+          },
+          "nodeIndex": "Cost Scenario",
+          "nodeLineageTag": "738ea81b-f32e-51f8-8d50-9261fc1d1232",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Усі таблиці",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Усі таблиці",
+  "defaultDiagram": "Усі таблиці"
+}

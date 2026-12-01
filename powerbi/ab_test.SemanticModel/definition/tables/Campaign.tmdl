@@ -1,0 +1,46 @@
+table Campaign
+	lineageTag: e23237e0-6802-5629-94f7-6db33ce7da08
+
+	column Group
+		dataType: string
+		isKey
+		lineageTag: a52af669-8614-57e2-92ae-27994274d2cf
+		summarizeBy: none
+		sourceColumn: Group
+		sortByColumn: Sort
+
+	/// Short group name for charts
+	column Label
+		dataType: string
+		lineageTag: 7dafa488-e6c7-51f6-b3a4-2b0dbf5dc8c7
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Sort
+
+	column Role
+		dataType: string
+		lineageTag: 0074c160-d7d2-599d-958f-49ffa3400d24
+		summarizeBy: none
+		sourceColumn: Role
+
+	column Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8195ecdd-0e9c-5f78-8af5-d3e97de82f37
+		summarizeBy: none
+		sourceColumn: Sort
+
+	partition Campaign = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Group = text, Label = text, Role = text, Sort = Int64.Type],
+				        {{"No E-Mail", "Control", "Control", 1}, {"Mens E-Mail", "Men's", "Treatment", 2}, {"Womens E-Mail", "Women's", "Treatment", 3}}
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "dictionary_right",
+  "position": {
+    "x": 646,
+    "y": 472,
+    "z": 3000,
+    "width": 618,
+    "height": 240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#191919",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Break-even cost: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "highest cost per e-mail at which the extra revenue still covers it.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Net per 1000: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "extra revenue minus e-mail cost for 1,000 e-mails; revenue, not margin.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "SRM: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "sample ratio mismatch: a chi-square test of group sizes against an equal split.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "SMD: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "standardised mean difference of a numeric attribute between groups; below 0.1 is negligible.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Cramér's V: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "strength of the link between group and a categorical attribute, from 0 to 1.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Holm correction: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "adjusts p-values when several tests are run, to limit false positives.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

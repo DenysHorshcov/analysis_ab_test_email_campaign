@@ -1,0 +1,16 @@
+relationship experiment_campaign
+	fromColumn: Experiment.Group
+	toColumn: Campaign.Group
+
+relationship experiment_customer
+	fromColumn: Experiment.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship segments_campaign
+	fromColumn: 'Segment Uplift'.Group
+	toColumn: Campaign.Group
+
+relationship business_campaign
+	fromColumn: 'Business Sensitivity'.Group
+	toColumn: Campaign.Group
+

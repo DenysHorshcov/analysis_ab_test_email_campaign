@@ -1,0 +1,107 @@
+table 'Segment Uplift'
+	lineageTag: fb7f5236-82b7-58cc-bfee-af91d43056e3
+
+	column Dimension
+		dataType: string
+		lineageTag: c1ae03bf-929e-5c03-a379-6c55da299c0a
+		summarizeBy: none
+		sourceColumn: Dimension
+
+	column Level
+		dataType: string
+		lineageTag: 9b5d6e5b-f10c-5001-923b-08534b7db6fd
+		summarizeBy: none
+		sourceColumn: Level
+
+	column Group
+		dataType: string
+		isHidden
+		lineageTag: 6e921d24-6229-55f2-be2f-95c3d335bb10
+		summarizeBy: none
+		sourceColumn: Group
+
+	column 'Customers E-Mail'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3f634852-904a-54ed-b1df-fe8a6730a11b
+		summarizeBy: none
+		sourceColumn: Customers E-Mail
+
+	column 'Customers Control'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4b5e27d6-2138-567f-80d2-61a81bda4c3e
+		summarizeBy: none
+		sourceColumn: Customers Control
+
+	column 'Buyers E-Mail'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0d0d1b0a-236b-58c8-a2eb-d0ecadec2ec7
+		summarizeBy: none
+		sourceColumn: Buyers E-Mail
+
+	column 'Buyers Control'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 69539c2d-7ed9-5ba7-8517-22ab9076dc38
+		summarizeBy: none
+		sourceColumn: Buyers Control
+
+	column 'Uplift pp'
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: e3fd3485-70d1-5ea2-b398-d9385f461635
+		summarizeBy: none
+		sourceColumn: Uplift pp
+
+	column 'CI Low pp'
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: 20122af0-b1c1-59d9-8418-e81bc56bb365
+		summarizeBy: none
+		sourceColumn: CI Low pp
+
+	column 'CI High pp'
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: 8da9840e-3cdb-5c58-92f0-8c4c6ecbfd4e
+		summarizeBy: none
+		sourceColumn: CI High pp
+
+	column 'Spend Uplift'
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: 02fb3ea6-1431-5a5f-a500-7361f332243c
+		summarizeBy: none
+		sourceColumn: Spend Uplift
+
+	column 'Spend CI Low'
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: 3fbf9526-8ccc-566b-8b81-d6566a0ed676
+		summarizeBy: none
+		sourceColumn: Spend CI Low
+
+	column 'Spend CI High'
+		dataType: double
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: 96e89502-9305-51ac-a6a4-a27193acf752
+		summarizeBy: none
+		sourceColumn: Spend CI High
+
+	partition 'Segment Uplift' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "reporting", Item = "segment_uplift"]}[Data],
+				    Level = Table.AddColumn(Data, "Level Name", each if [dimension] = "newbie" then (if [level] = "1" then "New" else "Existing") else [level], type text),
+				    Selected = Table.SelectColumns(Level, {"dimension", "Level Name", "email", "n_email", "n_control", "buyers_email", "buyers_control", "conv_uplift_pp", "conv_ci_low_pp", "conv_ci_high_pp", "spend_uplift", "spend_ci_low", "spend_ci_high"}),
+				    Renamed = Table.RenameColumns(Selected, {{"dimension", "Dimension"}, {"Level Name", "Level"}, {"email", "Group"}, {"n_email", "Customers E-Mail"}, {"n_control", "Customers Control"}, {"buyers_email", "Buyers E-Mail"}, {"buyers_control", "Buyers Control"}, {"conv_uplift_pp", "Uplift pp"}, {"conv_ci_low_pp", "CI Low pp"}, {"conv_ci_high_pp", "CI High pp"}, {"spend_uplift", "Spend Uplift"}, {"spend_ci_low", "Spend CI Low"}, {"spend_ci_high", "Spend CI High"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Dimension", type text}, {"Group", type text}, {"Customers E-Mail", Int64.Type}, {"Customers Control", Int64.Type}, {"Buyers E-Mail", Int64.Type}, {"Buyers Control", Int64.Type}, {"Uplift pp", type number}, {"CI Low pp", type number}, {"CI High pp", type number}, {"Spend Uplift", type number}, {"Spend CI Low", type number}, {"Spend CI High", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

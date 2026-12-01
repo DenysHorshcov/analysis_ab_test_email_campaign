@@ -1,0 +1,73 @@
+table 'Cost Scenario'
+	lineageTag: 738ea81b-f32e-51f8-8d50-9261fc1d1232
+
+	/// Extra revenue (not margin) minus e-mail cost, per 1,000 e-mails
+	measure 'Net per 1000 (scenario)' =
+			VAR Cost = SELECTEDVALUE('Cost Scenario'[Cost])
+			VAR Uplift = IF(HASONEVALUE(Campaign[Group]), MAX('Business Sensitivity'[Break-even]))
+			RETURN
+			    IF(NOT ISBLANK(Cost) && NOT ISBLANK(Uplift), (Uplift - Cost) * 1000)
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario
+		lineageTag: 814b7bda-60b1-5a2a-94ce-a995ba150244
+
+	/// Extra revenue (not margin) minus e-mail cost, per 1,000 e-mails
+	measure 'Net CI Low (scenario)' =
+			VAR Cost = SELECTEDVALUE('Cost Scenario'[Cost])
+			VAR Uplift = IF(HASONEVALUE(Campaign[Group]), MAXX('Business Sensitivity', 'Business Sensitivity'[Net CI Low] / 1000 + 'Business Sensitivity'[Assumed Cost]))
+			RETURN
+			    IF(NOT ISBLANK(Cost) && NOT ISBLANK(Uplift), (Uplift - Cost) * 1000)
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario
+		lineageTag: c1e4bd41-cb89-5891-8a71-c008494a5cd3
+
+	/// Extra revenue (not margin) minus e-mail cost, per 1,000 e-mails
+	measure 'Net CI High (scenario)' =
+			VAR Cost = SELECTEDVALUE('Cost Scenario'[Cost])
+			VAR Uplift = IF(HASONEVALUE(Campaign[Group]), MAXX('Business Sensitivity', 'Business Sensitivity'[Net CI High] / 1000 + 'Business Sensitivity'[Assumed Cost]))
+			RETURN
+			    IF(NOT ISBLANK(Cost) && NOT ISBLANK(Uplift), (Uplift - Cost) * 1000)
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario
+		lineageTag: 59d41f3f-3cdd-5fcc-8d44-a7cc661d41e3
+
+	measure 'Net Men (scenario)' = CALCULATE([Net per 1000 (scenario)], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail")
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario\Chart
+		lineageTag: da0cb839-24f7-5486-a79e-8385ac161d3e
+
+	measure 'Net CI Low Men (scenario)' = CALCULATE([Net CI Low (scenario)], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail")
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario\Chart
+		lineageTag: e188fef0-201b-57e2-bde7-4b0e7d78134a
+
+	measure 'Net CI High Men (scenario)' = CALCULATE([Net CI High (scenario)], REMOVEFILTERS(Campaign), Campaign[Group] = "Mens E-Mail")
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario\Chart
+		lineageTag: adeafb4a-a140-5569-922e-391dbe94b08a
+
+	measure 'Net Women (scenario)' = CALCULATE([Net per 1000 (scenario)], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail")
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario\Chart
+		lineageTag: 914c8609-a9e3-5a98-8079-e7ebdc8eefd9
+
+	measure 'Net CI Low Women (scenario)' = CALCULATE([Net CI Low (scenario)], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail")
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario\Chart
+		lineageTag: 65c9c712-4aeb-59c4-bbcb-1130b15dadf8
+
+	measure 'Net CI High Women (scenario)' = CALCULATE([Net CI High (scenario)], REMOVEFILTERS(Campaign), Campaign[Group] = "Womens E-Mail")
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Scenario\Chart
+		lineageTag: cb46a3b3-70dc-50d0-afbb-c0c0214f0f42
+
+	column Cost
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		lineageTag: 7de72d22-aedd-557a-85fc-f57ec0261366
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Cost Scenario' = calculated
+		mode: import
+		source = GENERATESERIES(CURRENCY(0), CURRENCY(1.2), CURRENCY(0.05))

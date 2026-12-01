@@ -1,0 +1,57 @@
+table SRM
+	lineageTag: 707bdb24-db78-5266-afc9-68fe6ec914d1
+
+	measure 'SRM p-value' = MAX(SRM[p Value])
+		formatString: 0.0000
+		lineageTag: 549487d1-25ee-52b2-8ac7-be81d4e06dcc
+
+	measure 'SRM Verdict' = IF([SRM p-value] < MAX(SRM[Threshold]), "SRM detected", "No SRM")
+		lineageTag: c3045434-02b9-5bec-810c-7b9f2ad3bdbc
+
+	column Chi-square
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 372b9261-5ad0-5e16-973d-f6dd652b9c03
+		summarizeBy: none
+		sourceColumn: Chi-square
+
+	column 'Degrees of Freedom'
+		dataType: int64
+		formatString: 0
+		lineageTag: 971ddecb-4e0c-54c3-a30a-ed447f6497a9
+		summarizeBy: none
+		sourceColumn: Degrees of Freedom
+
+	column 'p Value'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 6f6ed255-9a78-55db-818b-5f43a20fa3b9
+		summarizeBy: none
+		sourceColumn: p Value
+
+	column Threshold
+		dataType: double
+		formatString: 0.000
+		lineageTag: cf00174b-97a3-5fb3-96ee-2535aff615ef
+		summarizeBy: none
+		sourceColumn: Threshold
+
+	column Detected
+		dataType: boolean
+		lineageTag: f89f8271-9057-5fb0-a8d8-197dfd46685a
+		summarizeBy: none
+		sourceColumn: Detected
+
+	partition SRM = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "reporting", Item = "srm"]}[Data],
+				    Renamed = Table.RenameColumns(Data, {{"chi2", "Chi-square"}, {"df", "Degrees of Freedom"}, {"p_value", "p Value"}, {"threshold", "Threshold"}, {"srm_detected", "Detected"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Chi-square", type number}, {"Degrees of Freedom", Int64.Type}, {"p Value", type number}, {"Threshold", type number}, {"Detected", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,94 @@
+table Customer
+	lineageTag: 9d70e7ce-af8e-5736-96d3-919c94c27006
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: ca9d369e-b495-529e-88bf-6ed86aae2dfa
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column 'Customer Type'
+		dataType: string
+		lineageTag: 1bd4b3e4-e0e8-5477-917e-3d5c71fc1dab
+		summarizeBy: none
+		sourceColumn: Customer Type
+
+	column Newbie
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 213ce402-e2dc-58d8-aaf3-04ae1c62753e
+		summarizeBy: none
+		sourceColumn: Newbie
+
+	column Recency
+		dataType: int64
+		formatString: 0
+		lineageTag: cf3de5a8-7b6e-57d4-ada3-ea2d1856833b
+		summarizeBy: none
+		sourceColumn: Recency
+
+	column 'Recency Band'
+		dataType: string
+		lineageTag: dfb41adc-7a35-5f38-8443-a342e03a5b71
+		summarizeBy: none
+		sourceColumn: Recency Band
+
+	column 'History Segment'
+		dataType: string
+		lineageTag: 0d67e7ae-c457-5c23-9302-53adde24533b
+		summarizeBy: none
+		sourceColumn: History Segment
+
+	column History
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		lineageTag: e7e48a34-7756-50c0-a753-c17653de4d09
+		summarizeBy: none
+		sourceColumn: History
+
+	column 'Bought Mens'
+		dataType: int64
+		formatString: 0
+		lineageTag: afbccc80-e09e-53cf-9cc1-ba4438917e52
+		summarizeBy: none
+		sourceColumn: Bought Mens
+
+	column 'Bought Womens'
+		dataType: int64
+		formatString: 0
+		lineageTag: beddd881-8101-5f28-b81e-a43c9e760eec
+		summarizeBy: none
+		sourceColumn: Bought Womens
+
+	column 'Zip Code'
+		dataType: string
+		lineageTag: 5db473c1-929c-5acc-97e4-77039ecf1480
+		summarizeBy: none
+		sourceColumn: Zip Code
+
+	column Channel
+		dataType: string
+		lineageTag: 5d68c0ec-1918-5ff4-afe5-1842d5d66552
+		summarizeBy: none
+		sourceColumn: Channel
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "public", Item = "customers"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"customer_id", "recency", "history_segment", "history", "mens", "womens", "zip_code", "newbie", "channel"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"customer_id", Int64.Type}, {"recency", Int64.Type}, {"history_segment", type text}, {"history", Currency.Type}, {"mens", Int64.Type}, {"womens", Int64.Type}, {"zip_code", type text}, {"newbie", Int64.Type}, {"channel", type text}}),
+				    Band = Table.AddColumn(Typed, "Recency Band", each if [recency] <= 3 then "1-3" else if [recency] <= 6 then "4-6" else "7-12", type text),
+				    CustomerType = Table.AddColumn(Band, "Customer Type", each if [newbie] = 1 then "New" else "Existing", type text),
+				    Renamed = Table.RenameColumns(CustomerType, {{"customer_id", "CustomerKey"}, {"recency", "Recency"}, {"history_segment", "History Segment"}, {"history", "History"}, {"mens", "Bought Mens"}, {"womens", "Bought Womens"}, {"zip_code", "Zip Code"}, {"newbie", "Newbie"}, {"channel", "Channel"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

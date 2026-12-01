@@ -1,0 +1,61 @@
+table 'Balance Checks'
+	lineageTag: 3d0a84ae-d2b3-585f-8278-8b6866987e20
+
+	/// Largest |SMD| or Cramer's V across covariates; below 0.1 is negligible
+	measure 'Max Balance Effect' = MAX('Balance Checks'[Effect Size])
+		formatString: 0.0000
+		lineageTag: f0bdba48-491a-56f3-b380-c641d865b99e
+
+	column Variable
+		dataType: string
+		lineageTag: 8962f730-3d69-560a-8f74-a3aaf98562b7
+		summarizeBy: none
+		sourceColumn: Variable
+
+	column Type
+		dataType: string
+		lineageTag: 017e1bad-a6a9-5727-a372-f61390701307
+		summarizeBy: none
+		sourceColumn: Type
+
+	column Statistic
+		dataType: string
+		lineageTag: 504137aa-a44b-596c-adc1-934bd5435d66
+		summarizeBy: none
+		sourceColumn: Statistic
+
+	column 'Effect Size'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: bf39fea3-8061-51d8-b6ac-ee6a42ec019f
+		summarizeBy: none
+		sourceColumn: Effect Size
+
+	column 'p Value'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 1730aee3-660f-5764-8dc1-6572e1f02726
+		summarizeBy: none
+		sourceColumn: p Value
+
+	column 'p Holm'
+		dataType: double
+		formatString: 0.000
+		lineageTag: f1d6f16c-92cd-5878-8067-9a28c4801664
+		summarizeBy: none
+		sourceColumn: p Holm
+
+	partition 'Balance Checks' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "reporting", Item = "balance_checks"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"variable", "type", "stat", "effect", "p_value", "p_holm"}),
+				    Renamed = Table.RenameColumns(Selected, {{"variable", "Variable"}, {"type", "Type"}, {"stat", "Statistic"}, {"effect", "Effect Size"}, {"p_value", "p Value"}, {"p_holm", "p Holm"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Variable", type text}, {"Type", type text}, {"Statistic", type text}, {"Effect Size", type number}, {"p Value", type number}, {"p Holm", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
