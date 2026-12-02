@@ -158,7 +158,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#f47230'"
+                      "Value": "'#2E7D32'"
                     }
                   }
                 }
@@ -176,7 +176,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257de0'"
+                      "Value": "'#EF5350'"
                     }
                   }
                 }
@@ -450,6 +450,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelOrientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -495,7 +502,7 @@
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "3.5D"
+                  "Value": "2.0D"
                 }
               }
             }

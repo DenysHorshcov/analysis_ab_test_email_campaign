@@ -2,26 +2,61 @@
   "name": "A/B test",
   "dataColors": [
     "#9E9E9E",
-    "#f47230",
-    "#257de0",
-    "#5F6B7A",
-    "#C9C9C9",
-    "#3D3D3D"
+    "#2E7D32",
+    "#EF5350",
+    "#81C784",
+    "#B71C1C",
+    "#616161"
   ],
   "background": "#FFFFFF",
-  "foreground": "#191919",
-  "tableAccent": "#5F6B7A",
+  "foreground": "#161616",
+  "tableAccent": "#2E7D32",
   "visualStyles": {
     "*": {
       "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
         "border": [
           {
-            "show": false
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#EFEFF3"
+              }
+            },
+            "radius": 14
           }
         ],
         "dropShadow": [
           {
-            "show": false
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "position": "Outer",
+            "preset": "Bottom",
+            "transparency": 92
+          }
+        ],
+        "title": [
+          {
+            "bold": true,
+            "fontColor": {
+              "solid": {
+                "color": "#212121"
+              }
+            }
           }
         ]
       }
@@ -42,6 +77,14 @@
           {
             "show": true
           }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 10,
+            "right": 10
+          }
         ]
       }
     },
@@ -61,6 +104,14 @@
           {
             "show": true
           }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 10,
+            "right": 10
+          }
         ]
       }
     },
@@ -75,6 +126,14 @@
           {
             "gridlineShow": false
           }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 10,
+            "right": 10
+          }
         ]
       }
     },
@@ -83,6 +142,14 @@
         "labels": [
           {
             "show": true
+          }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 10,
+            "right": 10
           }
         ]
       }
@@ -113,6 +180,38 @@
           {
             "gridVertical": false,
             "gridHorizontal": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 10,
+            "right": 10
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
           }
         ]
       }

@@ -9,14 +9,6 @@ table Campaign
 		sourceColumn: Group
 		sortByColumn: Sort
 
-	/// Short group name for charts
-	column Label
-		dataType: string
-		lineageTag: 7dafa488-e6c7-51f6-b3a4-2b0dbf5dc8c7
-		summarizeBy: none
-		sourceColumn: Label
-		sortByColumn: Sort
-
 	column Role
 		dataType: string
 		lineageTag: 0074c160-d7d2-599d-958f-49ffa3400d24
@@ -30,6 +22,14 @@ table Campaign
 		lineageTag: 8195ecdd-0e9c-5f78-8af5-d3e97de82f37
 		summarizeBy: none
 		sourceColumn: Sort
+
+	/// Short group name for charts
+	column Label
+		dataType: string
+		lineageTag: 7dafa488-e6c7-51f6-b3a4-2b0dbf5dc8c7
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Sort
 
 	partition Campaign = m
 		mode: import

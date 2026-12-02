@@ -37,18 +37,6 @@ table Experiment
 		displayFolder: Rates
 		lineageTag: 61197696-d708-517a-b73c-9363c2f976df
 
-	/// Share of visitors who bought
-	measure 'Visit to Purchase Rate' = DIVIDE([Conversions], [Visits])
-		formatString: 0.0%
-		displayFolder: Rates
-		lineageTag: 755530ba-8f79-507e-ac52-8ecd596fbd66
-
-	/// ARPPU-equivalent. Revenue per Recipient = Conversion Rate x Revenue per Buyer
-	measure 'Revenue per Buyer' = DIVIDE([Total Spend], [Conversions])
-		formatString: \$#,0.00;-\$#,0.00;\$0.00
-		displayFolder: Rates
-		lineageTag: 6865c982-d180-5422-bfce-3822d3b1ff38
-
 	/// Conversion rate of the control group, whatever group the visual filters
 	measure 'Control Conv Rate' = CALCULATE([Conversion Rate], REMOVEFILTERS(Campaign), Campaign[Group] = "No E-Mail")
 		formatString: 0.000%;-0.000%;0.000%
@@ -79,6 +67,18 @@ table Experiment
 		formatString: 0.00%
 		displayFolder: Quality
 		lineageTag: a20eff5d-6e11-534d-9e22-4f925147aee8
+
+	/// Share of visitors who bought
+	measure 'Visit to Purchase Rate' = DIVIDE([Conversions], [Visits])
+		formatString: 0.0%
+		displayFolder: Rates
+		lineageTag: 755530ba-8f79-507e-ac52-8ecd596fbd66
+
+	/// ARPPU-equivalent. Revenue per Recipient = Conversion Rate x Revenue per Buyer
+	measure 'Revenue per Buyer' = DIVIDE([Total Spend], [Conversions])
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: Rates
+		lineageTag: 6865c982-d180-5422-bfce-3822d3b1ff38
 
 	column CustomerKey
 		dataType: int64

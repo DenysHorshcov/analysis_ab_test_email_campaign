@@ -71,3 +71,4 @@ table 'Cost Scenario'
 	partition 'Cost Scenario' = calculated
 		mode: import
 		source = GENERATESERIES(CURRENCY(0), CURRENCY(1.2), CURRENCY(0.05))
+

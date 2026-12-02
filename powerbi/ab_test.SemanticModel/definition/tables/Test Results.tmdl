@@ -553,14 +553,13 @@ table 'Test Results'
 		lineageTag: 0f80a903-a6fa-5c0a-bb43-01d2a7d689ea
 
 	measure 'Title Max Effect' =
-			"Largest imbalance " & FORMAT([Max Effect All], "0.0000", "en-US")
-			    & IF([Max Effect All] < [Balance Threshold], " is far below ", " is not below ") & FORMAT([Balance Threshold], "0.0", "en-US")
+			IF([Max Effect All] < [Balance Threshold], "Imbalance is negligible", "Imbalance is not negligible")
 		displayFolder: Narrative
 		lineageTag: a2660847-8d99-5626-8d41-447980ee62bb
 
 	measure 'Subtitle Max Effect' =
-			"Numeric: max |SMD| " & FORMAT([Max Numeric SMD], "0.0000", "en-US")
-			    & " · categorical: max Cramér's V " & FORMAT([Max Cramers V], "0.0000", "en-US")
+			"max |SMD| " & FORMAT([Max Numeric SMD], "0.0000", "en-US")
+			    & " · max V " & FORMAT([Max Cramers V], "0.0000", "en-US")
 		displayFolder: Narrative
 		lineageTag: b3c9cb3e-084b-5377-a06b-ffa02971ddab
 
@@ -688,12 +687,6 @@ table 'Test Results'
 		summarizeBy: none
 		sourceColumn: CI High
 
-	column 'CI Method'
-		dataType: string
-		lineageTag: 8f3ab9d7-7f92-55b7-ac23-ca1a461e45f0
-		summarizeBy: none
-		sourceColumn: CI Method
-
 	column 'Relative Lift'
 		dataType: double
 		formatString: +0.0%;-0.0%;0.0%
@@ -734,6 +727,12 @@ table 'Test Results'
 		lineageTag: 71eff28d-a4fc-558f-9048-97be3973ac88
 		summarizeBy: none
 		sourceColumn: Significant
+
+	column 'CI Method'
+		dataType: string
+		lineageTag: 8f3ab9d7-7f92-55b7-ac23-ca1a461e45f0
+		summarizeBy: none
+		sourceColumn: CI Method
 
 	partition 'Test Results' = m
 		mode: import
