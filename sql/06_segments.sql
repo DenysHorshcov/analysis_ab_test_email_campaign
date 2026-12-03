@@ -1,16 +1,8 @@
--- Питання: чи відрізняється результат розсилки в різних типах клієнтів?
--- ДОСЛІДНИЦЬКИЙ аналіз: це гіпотези для наступного тесту, а не висновки і не частина критерію рішення
--- (багато розрізів = множинні порівняння). Причинний висновок тут можливий лише про ефект листа загалом.
--- Очікування: у більшості розрізів порядок груп той самий, що й в цілому (Mens > Womens > контроль);
---             у малих підгрупах (n < 500) цифри нестабільні.
--- Техніки: GROUP BY кількох полів, CASE (діапазони recency), UNION ALL розрізів, прапорець надійності.
--- Примітка: 'Surburban' у zip_code лишається як в оригіналі.
--- Висновок: 33 рядки (4 розрізи x 3 групи), найменша підгрупа n = 2 577, ненадійних (n<500) немає,
---   але покупців у клітинках лише 18-148, тож оцінки шумні. В усіх 11 значеннях розрізів порядок
---   conversion той самий, що й загалом: Mens > Womens > контроль. Помітно: серед нових клієнтів
---   контроль майже не купує (0,374% проти 0,773% у існуючих), тому лист там дає більший приріст
---   (Womens 0,901%, Mens 1,114%); у Multichannel конверсія вища в усіх групах (Mens 1,707%).
---   Це гіпотези для наступного тесту, не підтверджені висновки.
+-- Question: does the pattern hold across customer segments? (exploratory)
+-- Technique(s): long format with UNION ALL, CASE banding, a small-sample flag.
+-- Finding: in all 11 segment values the conversion order is Mens > Womens > control (33 rows = 11 values
+--   x 3 groups; smallest cell 2,577 customers, 18 to 148 buyers). New customers convert at 0.374% in
+--   control, 1.114% with Mens and 0.901% with Womens. Hypotheses for a next test, not conclusions.
 
 WITH base AS (
     SELECT
@@ -27,7 +19,7 @@ WITH base AS (
     JOIN customers c USING (customer_id)
     JOIN outcomes  o USING (customer_id)
 ),
-long AS (  -- один формат для всіх розрізів
+long AS (  -- one shape so that every dimension is aggregated the same way
     SELECT 'newbie'       AS dimension, newbie       AS value, segment, conversion, spend FROM base
     UNION ALL SELECT 'channel',      channel,      segment, conversion, spend FROM base
     UNION ALL SELECT 'zip_code',     zip_code,     segment, conversion, spend FROM base

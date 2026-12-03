@@ -1,14 +1,8 @@
--- Питання: на скільки лист змінює visit rate, conversion rate і середні витрати порівняно з контролем,
---          і чи є різниця між чоловічим та жіночим листом (H3)?
--- Очікування: обидва листи вищі за контроль (H1, H2); різниця Mens vs Womens менша за різницю з контролем.
--- Техніки: CTE (by_group, pairs), self-join (одна й та сама by_group з двох боків порівняння).
--- Примітка: лише точкові оцінки. P-value, довірчі інтервали і поправка Holm на три порівняння: у Python.
---   Рядок 'Mens vs Womens' порівнює два листи між собою (база = Womens), а не з контролем.
--- Висновок: H1 Mens vs контроль: visit +7,66 п.п. (+72,1%), conversion +0,681 п.п. (+118,8%), середній
---   spend +0,7698 (+117,9%). H2 Womens vs контроль: visit +4,52 п.п. (+42,6%), conversion +0,311 п.п.
---   (+54,3%), spend +0,4244 (+65,0%). H3 Mens vs Womens: visit +3,14 п.п. (+20,7%), conversion
---   +0,369 п.п. (+41,8%), spend +0,3454 (+32,1%). Обидва листи вищі за контроль, чоловічий вищий
---   за жіночий за всіма трьома метриками. Значущість (з поправкою на 3 порівняння): у Python.
+-- Question: how large are the differences for all three hypotheses (H1, H2, H3)?
+-- Technique(s): CTEs and a self-join of the group summary.
+-- Finding: conversion differences are +0.681 pp (Mens vs control), +0.311 pp (Womens vs control) and
+--   +0.369 pp (Mens vs Womens); spend per recipient differences are +0.7698, +0.4244 and +0.3454.
+--   Significance is assessed in Python with a Holm correction.
 
 WITH by_group AS (
     SELECT

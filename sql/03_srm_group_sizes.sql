@@ -1,10 +1,7 @@
--- Питання: чи рівномірно клієнти розподілились по групах (SRM, sample ratio mismatch)?
--- Очікування: ~33,3% у кожній групі (рандомізація 1/3 : 1/3 : 1/3).
--- Техніки: GROUP BY, віконна SUM() OVER ().
--- Примітка: SQL дає лише цифри; формальний chi-square тест на SRM робимо в Python (notebooks/01_eda.ipynb).
--- Висновок: Mens 21 307 (33,29%), No E-Mail 21 306 (33,29%), Womens 21 387 (33,42%); очікувалось 21 333,3
---   на групу. Відхилення від 1/3: -0,04, -0,04 і +0,08 п.п. (від -27 до +54 клієнтів). Групи майже
---   рівні, SRM не видно. Формальний chi-square підтвердимо в Python.
+-- Question: are customers split evenly between the three groups?
+-- Technique(s): GROUP BY, window SUM() OVER ().
+-- Finding: 21,307 Mens / 21,306 control / 21,387 Womens (33.29% / 33.29% / 33.42%); the largest deviation
+--   from one third is 0.08 pp. The chi-square test is in notebooks/01_eda.ipynb.
 
 SELECT
     segment,

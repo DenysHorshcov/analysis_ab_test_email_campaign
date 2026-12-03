@@ -126,7 +126,7 @@
           "zIndex": 0
         }
       ],
-      "name": "Усі таблиці",
+      "name": "All tables",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
@@ -134,6 +134,6 @@
       "tablesLocked": false
     }
   ],
-  "selectedDiagram": "Усі таблиці",
-  "defaultDiagram": "Усі таблиці"
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
 }

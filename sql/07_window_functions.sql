@@ -1,17 +1,8 @@
--- Питання: як витрати розподілені всередині кожної групи (концентрація) і яку частку spend групи дають
---          найбільші покупці; як групи порівнюються за вкладом у загальний spend?
--- Очікування: розподіл з довгим хвостом: верхній квартиль покупців дає значно більше половини spend групи.
--- Техніки: RANK, NTILE, PERCENT_RANK, SUM() OVER (PARTITION BY segment), SUM() OVER ().
--- Як читати вікна:
---   PARTITION BY segment  = рахувати окремо всередині кожної групи (вікно "перезапускається" на новій групі);
---   ORDER BY spend DESC   = порядок усередині групи: перший = найбільший spend (для RANK/NTILE/PERCENT_RANK);
---   без PARTITION BY (SUM() OVER ()) = вікно по всіх рядках одразу.
--- Примітка: вікна рахуємо лише по покупцях (spend > 0): серед усіх клієнтів ~99% нулів і ранги були б
---   безглуздими. RANK при однакових spend дає однаковий ранг; NTILE ділить на рівні за кількістю частини.
--- Висновок: у всіх групах верхній квартиль покупців дає 55,7-60,7% spend групи (контроль 56,2%,
---   Mens 60,7%, Womens 55,7%), нижній лише ~6,2-6,6%: сильна концентрація, довгий правий хвіст.
---   Групи у загальному spend: контроль 20,7%, Mens 45,0%, Womens 34,3% (при майже рівних розмірах груп).
---   NTILE ділить за кількістю, тому однакові spend (29,99) можуть потрапити у різні квартилі (Mens 3 і 4).
+-- Question: how concentrated is spend among buyers in each group?
+-- Technique(s): RANK, PERCENT_RANK, NTILE(4), SUM() OVER (PARTITION BY ...).
+-- Finding: the top quarter of buyers brings 55.7% to 60.7% of group spend, the bottom quarter 6.2% to 6.6%.
+--   Windows cover buyers only, because ranks over about 99% zeros carry no information; NTILE splits by
+--   count, so equal amounts can fall into different quartiles.
 
 WITH buyers AS (
     SELECT a.segment, o.customer_id, o.spend
@@ -26,7 +17,7 @@ ranked AS (
         spend,
         RANK()         OVER w                                   AS spend_rank,
         PERCENT_RANK() OVER w                                   AS pct_rank,
-        NTILE(4)       OVER w                                   AS spend_quartile,   -- 1 = найбільші витрати
+        NTILE(4)       OVER w                                   AS spend_quartile,   -- 1 = highest spend
         spend / SUM(spend) OVER (PARTITION BY segment)          AS share_of_group_spend,
         SUM(spend) OVER (PARTITION BY segment)                  AS group_spend,
         SUM(spend) OVER ()                                      AS all_spend

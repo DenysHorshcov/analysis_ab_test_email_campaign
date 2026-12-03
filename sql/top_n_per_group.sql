@@ -1,13 +1,7 @@
--- Питання: хто 10 найбільших покупців у кожній групі?
--- Очікування: 30 рядків (3 групи x 10); у всіх групах є покупки на максимальну суму 499.
--- Техніки: ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...), top-N на групу через підзапит/CTE.
--- Примітка: ROW_NUMBER дає унікальний номер навіть при однакових spend, тому додано другий ключ
---   сортування customer_id (інакше порядок серед рівних значень не детермінований).
---   Для порівняння: RANK дав би однаковий ранг рівним spend і рядків могло б бути більше 10 на групу.
--- Висновок: 30 рядків. Максимум 499,00 у всіх групах, але кількість таких покупців різна: контроль 2,
---   Mens 6, Womens 4 (тому тай-брейк по customer_id потрібен). 10-й за величиною: 248,04 (контроль),
---   397,32 (Mens), 350,17 (Womens). Топ-покупці з усіх каналів і з усіх сегментів history_segment, зокрема
---   з '$0 - $100': велика покупка не залежить від попередньої історії.
+-- Question: who are the 10 largest buyers in each group?
+-- Technique(s): ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...) with customer_id as a tie-breaker.
+-- Finding: the maximum, 499.00, occurs 2 times in control, 6 in Mens and 4 in Womens, hence the
+--   tie-breaker. The top 30 span all 3 channels and 6 of the 7 history segments.
 
 WITH ranked AS (
     SELECT

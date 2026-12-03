@@ -7,3 +7,5 @@ __pycache__/
 # Power BI local files: cache.abf holds the imported data, localSettings is per user
 **/.pbi/
 
+# local notes, not part of the project
+notes_private/

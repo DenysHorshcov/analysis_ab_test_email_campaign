@@ -1,4 +1,4 @@
-"""Synthetic simulations for the A/B method (plan step 7).
+"""Synthetic simulations that check the A/B testing procedure.
 
 Nothing here uses real customers: every function draws random data from the
 given parameters. The z-test is the same as ab_stats.two_proportion_test,

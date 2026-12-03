@@ -1,4 +1,7 @@
--- Hillstrom A/B test schema. customer_id = row number in the source CSV (it has no id).
+-- Question: how should one flat CSV be modelled for A/B analysis?
+-- Technique(s): three tables with primary keys, foreign keys and CHECK constraints.
+-- Finding: customer attributes, assignment and outcomes are separated; the source has no id,
+--   so customer_id is the row number in the CSV.
 DROP TABLE IF EXISTS outcomes, assignments, customers CASCADE;
 
 CREATE TABLE customers (

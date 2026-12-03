@@ -1,12 +1,8 @@
--- Питання: яка частка клієнтів зайшла на сайт і яка купила в кожній групі, і чим це відрізняється від контролю?
--- Очікування: контроль (No E-Mail): 122 покупки, конверсія ≈ 0,573%, visit ≈ 10,6%; усього покупців ≈ 578.
--- Техніки: умовна агрегація (COUNT FILTER), CASE WHEN, CTE.
--- Примітка: лише точкові оцінки; p-value і довірчі інтервали рахуємо в Python.
--- Висновок: контроль: visit 10,62%, конверсія 0,573% (122 покупки з 21 306). Mens: visit 18,28%
---   (+7,66 п.п.), конверсія 1,253% (267 покупок): +0,681 п.п., +118,8% відносно контролю.
---   Womens: visit 15,14% (+4,52 п.п.), конверсія 0,884% (189 покупок): +0,311 п.п., +54,3%.
---   Покупців усього 578. Обидва листи вищі за контроль, чоловічий сильніший. Чи значущо це,
---   покаже Python (z-тест, ДІ, поправка Holm).
+-- Question: how do visit and conversion rates differ from the control group?
+-- Technique(s): conditional aggregation, CTEs, CROSS JOIN with the control row.
+-- Finding: conversion is 1.253% for Mens (+0.681 pp, +118.8%) and 0.884% for Womens (+0.311 pp, +54.3%)
+--   against 0.573% in control; visit rates are 18.28%, 15.14% and 10.62%. Point estimates only;
+--   intervals and p-values are in notebooks/02_analysis.ipynb.
 
 WITH by_group AS (
     SELECT
@@ -24,7 +20,7 @@ rates AS (
            100.0 * buyers / NULLIF(n, 0) AS conv_rate
     FROM by_group
 ),
-control AS (  -- контроль береться запитом, не числом
+control AS (  -- taken from the data so that no baseline is hard-coded
     SELECT visit_rate AS c_visit_rate, conv_rate AS c_conv_rate
     FROM rates
     WHERE segment = 'No E-Mail'

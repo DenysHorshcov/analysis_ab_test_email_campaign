@@ -113,8 +113,8 @@ def holm(p_values) -> np.ndarray:
     p = np.asarray(p_values, dtype=float)
     m = len(p)
     order = np.argsort(p)
-    stepped = p[order] * (m - np.arange(m))                     # smallest p times m, next times m-1, ...
-    adjusted_sorted = np.minimum(np.maximum.accumulate(stepped), 1.0)  # keep monotone
+    stepped = p[order] * (m - np.arange(m))                     # step-down multipliers m, m-1, ..., 1
+    adjusted_sorted = np.minimum(np.maximum.accumulate(stepped), 1.0)  # adjusted p-values must not decrease with rank
     adjusted = np.empty(m)
     adjusted[order] = adjusted_sorted
     return adjusted

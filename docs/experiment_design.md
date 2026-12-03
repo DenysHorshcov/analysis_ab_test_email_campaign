@@ -1,133 +1,125 @@
-# Дизайн експерименту: email-кампанія (Hillstrom)
+# Experiment design: e-mail campaign (Hillstrom)
 
-**Статус:** зафіксовано до формальних статистичних тестів
-**Дата:** 2026-11-16
-**Дані:** Hillstrom MineThatData E-Mail Analytics and Data Mining Challenge (2008), `data/raw/`
+**Goal:** fix the hypotheses, metrics and decision rule for choosing which e-mail to send before testing.
 
-> **Прозорість.** До написання цього документа я переглянув лише розміри груп і описові середні по групах (visit, conversion, spend). Формальні тести, довірчі інтервали та сегментний аналіз ще не виконувались. Тому дизайн нижче не повністю «сліпий»: рішення про метрики й правила ухвалені з опису задачі й структури даних, а не з p-value.
+**Status:** fixed before the formal statistical tests, 2026-11-16
+**Data:** Hillstrom MineThatData E-Mail Analytics and Data Mining Challenge (2008), `data/raw/`
+
+> **Transparency.** Group sizes and descriptive group means (visit, conversion, spend) had been seen before this document was written. Formal tests, confidence intervals and segment analysis had not been run. The design is therefore not fully blind: metrics and rules follow from the business question and the data structure, not from p-values.
 
 ---
 
-## 1. Бізнес-питання
+## 1. Business question
 
-Яку email-розсилку запускати для клієнтів, які купували протягом останніх 12 місяців: **чоловічу**, **жіночу** чи **нічого не надсилати**, і чи окупається вона.
+For customers who bought within the last 12 months: send the **men's** e-mail, the **women's** e-mail or **nothing**, and does the e-mail pay for itself?
 
-## 2. Експеримент
+## 2. Experiment
 
-| Параметр | Значення |
+| Parameter | Value |
 |---|---|
-| Одиниця рандомізації та аналізу | клієнт |
-| Групи (`segment`) | `Mens E-Mail`, `Womens E-Mail`, `No E-Mail` (контроль) |
-| Розміри груп | 21 307 / 21 387 / 21 306 (разом 64 000) |
-| Очікуване співвідношення | 1/3 : 1/3 : 1/3 |
-| Вікно спостереження | 2 тижні після розсилки |
-| Дати та події | відсутні в даних |
+| Unit of randomisation and analysis | customer |
+| Groups (`segment`) | `Mens E-Mail`, `Womens E-Mail`, `No E-Mail` (control) |
+| Group sizes | 21,307 / 21,387 / 21,306 (64,000 in total) |
+| Expected split | 1/3 : 1/3 : 1/3 |
+| Observation window | 2 weeks after the e-mail |
+| Dates and events | not in the data |
 
-## 3. Гіпотези
+## 3. Hypotheses
 
-Усі гіпотези двосторонні, нульова гіпотеза: різниці немає.
+All tests are two-sided; the null hypothesis is no difference.
 
-- **H1.** Чоловічий лист змінює конверсію порівняно з контролем.
-- **H2.** Жіночий лист змінює конверсію порівняно з контролем.
-- **H3.** Чоловічий і жіночий листи відрізняються за конверсією.
+- **H1.** The men's e-mail changes conversion compared with control.
+- **H2.** The women's e-mail changes conversion compared with control.
+- **H3.** The men's and women's e-mails differ in conversion.
 
-Для кожної гіпотези окремо оцінюємо secondary-метрики (розділ 4).
+Secondary metrics are evaluated for each hypothesis.
 
-## 4. Метрики
+## 4. Metrics
 
-| Роль | Метрика | Визначення | Тест |
+| Role | Metric | Definition | Test |
 |---|---|---|---|
-| **Primary** | `conversion` | частка клієнтів, що купили за 2 тижні | z-test для двох пропорцій, ДІ різниці |
-| Secondary | `visit` | частка клієнтів, що відвідали сайт | z-test для двох пропорцій |
-| Secondary | `spend` на клієнта | середня сума покупки з урахуванням нулів | Welch t-test, bootstrap ДІ, Mann-Whitney як перевірка |
-| Secondary | `spend` серед покупців | середня сума покупки при `conversion = 1` | bootstrap ДІ (вибірка мала, ~578 покупців загалом) |
-| Перевірка узгодженості | `visit` ≥ `conversion` | покупка без візиту не очікується | оцінюється описово |
+| **Primary** | `conversion` | share of customers who bought within 2 weeks | two-proportion z-test, CI of the difference |
+| Secondary | `visit` | share of customers who visited the site | two-proportion z-test |
+| Secondary | `spend` per customer | mean purchase amount, zeros included | Welch t-test, bootstrap CI, Mann-Whitney as a check |
+| Secondary | `spend` per buyer | mean purchase amount where `conversion = 1` | bootstrap CI (small sample, about 578 buyers) |
+| Consistency check | `visit` >= `conversion` | no purchase without a visit | descriptive |
 
-**Primary-метрика одна: `conversion`.** Рішення ухвалюється за нею. Secondary-метрики пояснюють механізм, але не можуть самі «врятувати» рішення.
+The decision rests on the **single primary metric**. Secondary metrics explain the mechanism but cannot rescue the decision.
 
-**Guardrail-метрик у даних немає.** У наборі відсутні відписки, скарги на спам, повернення замовлень. Це обмеження варто чесно вказати в README: ми не можемо оцінити шкоду від розсилки (втома клієнтів, відписки), лише приріст.
+**There are no guardrail metrics in the data** (unsubscribes, spam complaints, returns), so the harm from sending cannot be measured, only the gain.
 
-## 5. Статистичні правила
+## 5. Statistical rules
 
-- **Рівень значущості:** α = 0,05, двосторонні тести.
-- **Множинні порівняння:** три парні порівняння (H1, H2, H3). Поправка **Holm**, у тексті також показуємо **Bonferroni** для порівняння. Поправка застосовується окремо для кожної метрики (одна «сім'я» з трьох тестів на метрику).
-- **Інтервали:** для кожної різниці наводимо 95% довірчий інтервал, не лише p-value.
-- **Ефект:** абсолютна різниця (п.п.) і відносний приріст (%).
-- **Дублікати:** у файлі немає `customer_id`, тому 6 562 рядки є повними дублікатами за значеннями ознак. Це різні клієнти, не помилка. Їх **не видаляємо**, інакше зламаються розміри груп. `customer_id` додаємо як номер рядка при завантаженні.
-- **Викиди в `spend`:** не видаляємо. Великі покупки це частина сигналу, розподіл сильно зміщений, тому використовуємо bootstrap і непараметричну перевірку.
+- **Significance level:** alpha = 0.05, two-sided.
+- **Multiple comparisons:** Holm correction (a step-down adjustment that controls the chance of any false positive) across H1 to H3, separately for each metric; Bonferroni is shown for comparison.
+- **Intervals:** a 95% confidence interval for every difference.
+- **Effect size:** absolute difference (pp) and relative lift (%).
+- **Duplicates:** the source has no `customer_id`, and 6,562 rows repeat another row in all values. They are treated as different customers and kept; `customer_id` is added as the row number at load time.
+- **Outliers in `spend`:** kept. Large purchases are part of the signal; the skew is handled with bootstrap and a rank-based check.
 
-## 6. Перевірки якості експерименту (до основних тестів)
+## 6. Quality checks before the main tests
 
-1. **SRM:** chi-square на очікувані частки 1/3 для розмірів груп.
-2. **Баланс ковариат:** розподіли `recency`, `history`, `newbie`, `channel`, `zip_code`, `mens`, `womens` між групами мають бути подібними (рандомізація). Розбіжність це сигнал перевірити дані, а не привід коригувати тест.
-3. **Логічна узгодженість:** `spend > 0` тоді й лише тоді, коли `conversion = 1` (попередня перевірка це підтвердила, повторюємо у SQL).
-4. **Типова помилка в даних:** значення `Surburban` у `zip_code` (помилка орфографії в оригіналі). У сирому шарі залишаємо як є, у чистому виправляємо й документуємо.
+1. **SRM** (sample ratio mismatch: group sizes that do not match the planned split): chi-square against 1/3 each.
+2. **Covariate balance:** `recency`, `history`, `newbie`, `channel`, `zip_code`, `mens`, `womens` should be similar across groups; effect sizes are SMD (standardised mean difference) and Cramér's V (association between two categorical variables, 0 to 1). A difference is a reason to check the data, not to adjust the test.
+3. **Logical consistency:** `spend > 0` exactly when `conversion = 1`.
+4. **Known spelling issue:** `zip_code` contains `Surburban`, as in the original file. It is kept unchanged.
 
-## 7. Розмір вибірки та чутливість (power)
+## 7. Sample size and sensitivity
 
-Розраховано за control-групою: n = 21 306, базова конверсія **0,573%** (122 покупки), базовий visit **10,6%**. Потужність 80%.
+Based on the control group: n = 21,306, baseline conversion **0.573%** (122 buyers), baseline visit rate **10.6%**. Power 80%. MDE (minimum detectable effect) is the smallest true difference the test is likely to detect.
 
-| Порівняння | α | Мінімальний ефект (MDE) |
+| Comparison | alpha | MDE |
 |---|---|---|
-| Конверсія: лист vs контроль | 0,05 | **0,22 п.п.** (відносно ≈ 39%) |
-| Конверсія: лист vs контроль | 0,05/3 | **0,26 п.п.** (відносно ≈ 45%) |
-| Конверсія: чоловічий vs жіночий | 0,05/3 | **≈ 0,32 п.п.** (база ≈ 0,88%) |
-| Visit: лист vs контроль | 0,05/3 | ≈ 0,99 п.п. |
-| Spend на клієнта | 0,05/3 | ≈ $0,36 (d ≈ 0,031) |
+| Conversion: e-mail vs control | 0.05 | **0.22 pp** (about 39% relative) |
+| Conversion: e-mail vs control | 0.05/3 | **0.26 pp** (about 45% relative) |
+| Conversion: men's vs women's | 0.05/3 | **about 0.32 pp** (base about 0.88%) |
+| Visit rate: e-mail vs control | 0.05/3 | about 0.99 pp |
+| Spend per customer | 0.05/3 | about $0.36 (d about 0.031) with the control SD; $0.47 with the SD of all customers |
 
-Скільки клієнтів у групі потрібно, щоб виявити приріст конверсії понад 0,573% (потужність 80%):
+Customers needed per group to detect a conversion uplift over 0.573% (power 80%):
 
-| Приріст | α = 0,05 | α = 0,05/3 |
+| Uplift | alpha = 0.05 | alpha = 0.05/3 |
 |---|---|---|
-| +0,2 п.п. | 26 074 | 34 778 |
-| +0,3 п.п. | 12 377 | 16 509 |
-| +0,5 п.п. | 5 003 | 6 673 |
+| +0.2 pp | 26,074 | 34,778 |
+| +0.3 pp | 12,377 | 16,509 |
+| +0.5 pp | 5,003 | 6,673 |
 
-**Висновок про чутливість.** Конверсія рідкісна (< 1%), тому тест здатен надійно виявити лише досить великий приріст (близько чверті-половини від базового рівня). Малі ефекти в 0,1–0,2 п.п. при такому розмірі груп не виявляються. Це слід пам'ятати при читанні «незначущих» результатів: відсутність значущості не доводить відсутності ефекту.
+**Sensitivity.** Conversion is rare (below 1%), so only fairly large effects, roughly a quarter to a half of the baseline, are detected reliably. A non-significant result does not show that there is no effect.
 
-## 8. Сегментний аналіз
+## 8. Segment analysis
 
-Сегменти: `newbie`, `channel`, `zip_code`, `history_segment`, `recency` (за групами).
+Segments: `newbie`, `channel`, `zip_code`, `history_segment`, `recency` bands.
 
-- Це **дослідницький** аналіз, а не підтверджувальний. Він не входить у критерій рішення.
-- Кожен розріз зменшує n, тож інтервали широкі. Результати подаємо як гіпотези для наступного тесту.
-- Не робимо причинних висновків про сегменти. Рандомізація підтверджує причинність лише для ефекту листа в цілому, а не для впливу самих ознак клієнтів.
+- **Exploratory**; not part of the decision rule.
+- Each split reduces the sample, so results are hypotheses for a next test.
+- Randomisation supports a causal reading of the e-mail effect, not of the customer attributes.
 
-## 9. Критерій рішення
+## 9. Decision rule
 
-Лист вважається таким, що слід запускати, якщо виконано **обидві** умови:
+An e-mail is worth sending if **both** conditions hold:
 
-1. Приріст конверсії порівняно з контролем **значущий після поправки Holm** (α = 0,05) і додатний.
-2. Оцінка додаткових витрат на одного отримувача (`spend` листа мінус `spend` контролю) **перевищує вартість одного листа** `c`.
+1. The conversion uplift against control is positive and **significant after Holm** (alpha = 0.05).
+2. The estimated extra revenue per recipient (`spend` of the e-mail group minus control) **exceeds the cost of one e-mail**, `c`.
 
-Якщо значущі обидва листи, обираємо той, чия оцінка додаткового доходу на одного отримувача вища. Якщо H3 не значуща, вважаємо листи статистично нерозрізненими, а вибір між ними роблять за точковою оцінкою доходу, з відповідним застереженням.
-Якщо жоден лист не проходить умови 1 і 2, рекомендація: не запускати розсилку цього типу.
+If both e-mails qualify, choose the one with the higher estimated extra revenue per recipient. If H3 is not significant, treat them as statistically indistinguishable and say that the choice rests on the point estimate. If neither qualifies, do not send.
 
-### Припущення про вартість
+### Cost assumption
 
-У даних немає ні вартості листа, ні маржі. Це **припущення**, а не факт, і його треба явно вказати в README.
+Neither the e-mail cost nor the margin is in the data.
 
-- Додатковий дохід оцінюємо за виручкою (`spend`), без маржі.
-- Вартість одного листа `c` не задана, тому показуємо **чутливість**: при яких `c` рішення змінюється (безубиткове значення `c` = оцінений додатковий дохід на одного отримувача).
+- Extra income is measured as revenue (`spend`), not margin.
+- `c` is unknown, so the result is reported as a sensitivity: the break-even `c` equals the estimated extra revenue per recipient.
 
-## 10. Що ми не робимо
+## 10. Out of scope
 
-- Не підглядаємо в проміжні результати з метою зупинки (peeking). Дані вже зібрані повністю, аналіз проводиться один раз.
-- Не змінюємо метрики або гіпотези після перегляду результатів. Якщо потрібна додаткова метрика, вона додається в розділ «Дослідницькі висновки» з позначкою.
-- Не використовуємо Pearson на закодованих категоріях. Для категоріальних ознак: частки по групах, chi-square, Cramér's V.
+- No interim looks or early stopping: the data were complete and are analysed once.
+- Metrics and hypotheses do not change after seeing results; anything added later is labelled exploratory.
+- Categorical variables are compared with shares, chi-square and Cramér's V, not Pearson correlation on codes.
 
-## 11. Обмеження
+## 11. Limitations
 
-- Дані з 2008 року, невідомо, як саме відбирались клієнти.
-- Немає дат і часових подій: не можна аналізувати динаміку, cohort retention чи воронку по днях.
-- Немає `customer_id`, відписок, скарг, повернень.
-- Конверсія рідкісна, тест чутливий лише до великих ефектів (розділ 7).
-- Вартість листа і маржа не відомі.
-
-## 12. План виконання (послідовність)
-
-1. SQL: схема, завантаження, перевірки якості, SRM, баланс.
-2. Python: EDA, SRM-тест, баланс ковариат.
-3. Python: тести H1–H3 для primary і secondary метрик, поправки, ДІ, бізнес-розрахунок.
-4. Симуляції (A/A, peeking, множинні порівняння) як окремий навчальний блок.
-5. Power BI і README з рекомендацією та обмеженнями.
+- Data from 2008; the customer selection process is unknown.
+- No dates or events: no dynamics, cohort retention or daily funnel.
+- No `customer_id` in the source, no unsubscribes, complaints or returns.
+- Conversion is rare, so the test is sensitive only to large effects (section 7).
+- E-mail cost and margin are unknown.

@@ -1,9 +1,6 @@
--- Питання: чи є клієнти без призначення або без результатів (і навпаки)?
--- Очікування: 0 у всіх напрямках (кожен customer_id є в усіх трьох таблицях рівно один раз).
--- Техніки: LEFT JOIN + IS NULL (anti-join), UNION ALL.
--- Примітка: "приклади" порожні, якщо знайдено 0. Для цього запиту порожній результат прикладів = добре.
--- Висновок: усі 6 напрямків: 0 знайдено, статус OK, масив прикладів порожній ({}). Кожен customer_id є
---   в customers, assignments і outcomes; осиротілих записів немає.
+-- Question: does every customer appear in all three tables, in every direction?
+-- Technique(s): anti-join (LEFT JOIN ... IS NULL), ARRAY_AGG for example ids.
+-- Finding: 0 orphan rows in all 6 directions.
 
 WITH orphans AS (
     SELECT 'customers without assignment' AS issue, c.customer_id
