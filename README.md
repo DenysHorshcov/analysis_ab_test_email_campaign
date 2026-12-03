@@ -168,7 +168,7 @@ Result: the top quarter of buyers brings 55.7% to 60.7% of group revenue, the bo
 - Test functions are in [src/ab_stats.py](src/ab_stats.py), covered by [pytest tests](tests/).
 
 ### Power BI
-[powerbi/ab_test.pbip](powerbi/ab_test.pbip) is a five-page report (result, drivers, segments, quality, details) saved as a Power BI Project, so the model and DAX measures are readable text files. The first four pages are shown above.
+[powerbi/ab_test.pbip](powerbi/ab_test.pbip) is a five-page report (result, drivers, segments, quality, details) saved as a Power BI Project, so the model and DAX measures are readable text files. The first four pages are shown above, and all five can be viewed without Power BI in the [PDF export](powerbi/ab_test.pdf).
 
 ![Test details](images/dashboard_details.png)
 *Figure 7. Dashboard, details page: every comparison with its interval, method and Holm p-value, plus a metric dictionary.*
