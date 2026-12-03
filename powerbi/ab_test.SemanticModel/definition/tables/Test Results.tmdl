@@ -552,8 +552,7 @@ table 'Test Results'
 		displayFolder: Narrative
 		lineageTag: 0f80a903-a6fa-5c0a-bb43-01d2a7d689ea
 
-	measure 'Title Max Effect' =
-			IF([Max Effect All] < [Balance Threshold], "Imbalance is negligible", "Imbalance is not negligible")
+	measure 'Title Max Effect' = IF([Max Effect All] < [Balance Threshold], "Imbalance is negligible", "Imbalance is not negligible")
 		displayFolder: Narrative
 		lineageTag: a2660847-8d99-5626-8d41-447980ee62bb
 
